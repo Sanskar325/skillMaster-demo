@@ -1,0 +1,3254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+  <title>SkillMaster — Discover Your Learning Superpower</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #080B2A;
+      --bg-mid: #0E1246;
+      --bg-mid2: #141a5c;
+      --aurora-1: #6C5CE7;
+      --aurora-2: #00D2FF;
+      --aurora-3: #FF6EC7;
+      --gold: #FFC94A;
+      --builder: #4FA8FF;
+      --creator: #C084FC;
+      --explorer: #34D399;
+      --leader: #FF9F5A;
+      --text: #F5F7FF;
+      --text-dim: #AEB4E8;
+      --glass: rgba(255, 255, 255, 0.06);
+      --glass-brd: rgba(255, 255, 255, 0.14);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-deep);
+      color: var(--text);
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: 'Baloo 2', cursive;
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    .num,
+    .stat {
+      font-family: 'Space Grotesk', monospace;
+    }
+
+    button {
+      font-family: 'Nunito', sans-serif;
+      cursor: pointer;
+      border: none;
+      outline: none;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    ::selection {
+      background: var(--aurora-2);
+      color: #000;
+    }
+
+    #stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #app {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+    }
+
+    .screen {
+      animation: fadeIn .5s ease both;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+    /* ---------- Glass / cards ---------- */
+    .glass {
+      background: var(--glass);
+      border: 1px solid var(--glass-brd);
+      border-radius: var(--radius);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .btn {
+      padding: 14px 26px;
+      border-radius: 100px;
+      font-weight: 800;
+      font-size: 1rem;
+      transition: transform .15s ease, box-shadow .15s ease;
+      position: relative;
+    }
+
+    .btn:active {
+      transform: scale(.95);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--aurora-2), var(--aurora-1));
+      color: #0a0e2e;
+      box-shadow: 0 8px 30px -6px rgba(108, 92, 231, .6);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 10px 40px -4px rgba(0, 210, 255, .7);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: var(--glass);
+      color: var(--text);
+      border: 1px solid var(--glass-brd);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, .12);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #FFE08A, var(--gold));
+      color: #3a2400;
+      box-shadow: 0 8px 24px -6px rgba(255, 201, 74, .6);
+    }
+
+    /* ---------- Top bar (used past landing) ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px;
+      background: rgba(8, 11, 42, .75);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--glass-brd);
+    }
+
+    .backbtn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px 9px 12px;
+      border-radius: 100px;
+      background: var(--glass);
+      border: 1px solid var(--glass-brd);
+      color: var(--text);
+      font-weight: 700;
+      font-size: .92rem;
+    }
+
+    .backbtn:hover {
+      background: rgba(255, 255, 255, .14);
+    }
+
+    .topbar .spacer {
+      flex: 1;
+    }
+
+    .pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 100px;
+      background: var(--glass);
+      border: 1px solid var(--glass-brd);
+      font-weight: 700;
+      font-size: .85rem;
+      white-space: nowrap;
+    }
+
+    .mutebtn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--glass);
+      border: 1px solid var(--glass-brd);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 20px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .orbit-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 30px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Baloo 2';
+      font-weight: 800;
+      font-size: 1.3rem;
+    }
+
+    .logo .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff, var(--aurora-2));
+      box-shadow: 0 0 18px var(--aurora-2);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 100px;
+      background: var(--glass);
+      border: 1px solid var(--glass-brd);
+      font-weight: 700;
+      font-size: .85rem;
+      color: var(--text-dim);
+      margin-bottom: 26px;
+      letter-spacing: .02em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 7vw, 5.2rem);
+      font-weight: 800;
+      background: linear-gradient(120deg, #fff 10%, var(--aurora-2) 45%, var(--aurora-3) 75%, #fff 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      background-size: 200% 100%;
+      animation: shimmer 6s linear infinite;
+      max-width: 1000px;
+    }
+
+    @keyframes shimmer {
+      to {
+        background-position: 200% 0;
+      }
+    }
+
+    .hero p.sub {
+      max-width: 620px;
+      margin: 22px auto 36px;
+      font-size: 1.2rem;
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hero-scene {
+      position: relative;
+      width: 100%;
+      max-width: 880px;
+      height: 280px;
+      margin-top: 70px;
+    }
+
+    .floatie {
+      position: absolute;
+      border-radius: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-22px) rotate(4deg);
+      }
+    }
+
+    .planet {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(.3px);
+    }
+
+    .p1 {
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle at 35% 30%, #8dd8ff, #1a5fb4);
+      left: 2%;
+      top: 10%;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .p2 {
+      width: 70px;
+      height: 70px;
+      background: radial-gradient(circle at 35% 30%, #ffd6ee, #c026a3);
+      right: 6%;
+      top: 0%;
+      animation: float 7s ease-in-out infinite reverse;
+    }
+
+    .p3 {
+      width: 46px;
+      height: 46px;
+      background: radial-gradient(circle at 35% 30%, #fff3c4, #f59e0b);
+      left: 18%;
+      bottom: 0;
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .robot {
+      position: absolute;
+      right: 14%;
+      bottom: 6%;
+      font-size: 4.6rem;
+      animation: float 4.5s ease-in-out infinite;
+      filter: drop-shadow(0 10px 22px rgba(0, 210, 255, .5));
+    }
+
+    .center-card {
+      position: absolute;
+      left: 50%;
+      top: 38%;
+      transform: translate(-50%, -50%);
+      width: 230px;
+      padding: 20px;
+      text-align: left;
+      animation: float 5.5s ease-in-out infinite;
+    }
+
+    .xp-star {
+      position: absolute;
+      font-size: 1.6rem;
+      animation: float 3.8s ease-in-out infinite;
+      opacity: .9;
+    }
+
+    section {
+      padding: 110px 24px;
+      max-width: 1180px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 56px;
+    }
+
+    .section-head .eyebrow {
+      margin-bottom: 16px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+    }
+
+    .section-head p {
+      color: var(--text-dim);
+      font-weight: 600;
+      margin-top: 14px;
+      font-size: 1.05rem;
+    }
+
+    /* features grid */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .feat-card {
+      padding: 28px 24px;
+      transition: transform .25s ease, border-color .25s ease;
+    }
+
+    .feat-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 255, 255, .32);
+    }
+
+    .feat-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 16px;
+    }
+
+    .feat-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .feat-card p {
+      color: var(--text-dim);
+      font-size: .92rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    /* constellation path (signature element) */
+    .constellation {
+      position: relative;
+      padding: 50px 0 30px;
+    }
+
+    .const-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+      position: relative;
+    }
+
+    .const-line {
+      position: absolute;
+      top: 34px;
+      left: 6%;
+      right: 6%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--aurora-1), var(--aurora-2), var(--aurora-3), var(--gold), var(--aurora-1));
+      background-size: 200% 100%;
+      opacity: .5;
+      z-index: 0;
+      border-radius: 3px;
+      animation: lineFlow 3.5s linear infinite;
+    }
+
+    @keyframes lineFlow {
+      to {
+        background-position: -200% 0;
+      }
+    }
+
+    .const-spark {
+      position: absolute;
+      top: 27px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff, var(--aurora-2));
+      box-shadow: 0 0 18px 5px rgba(0, 210, 255, .8);
+      z-index: 0;
+      animation: sparkTravel 3.6s cubic-bezier(.4, 0, .6, 1) infinite;
+    }
+
+    @keyframes sparkTravel {
+      0% {
+        left: 4%;
+        opacity: 0;
+        transform: scale(.6);
+      }
+
+      8% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      92% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      100% {
+        left: 93%;
+        opacity: 0;
+        transform: scale(.6);
+      }
+    }
+
+    .const-node {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      flex: 1;
+      min-width: 110px;
+      transition: transform .3s ease;
+      animation: constPopIn .6s cubic-bezier(.2, 1.4, .4, 1) both;
+    }
+
+    @keyframes constPopIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(.7);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .const-node:nth-child(odd) {
+      margin-top: -14px;
+    }
+
+    .const-node:nth-child(even) {
+      margin-top: 14px;
+    }
+
+    .const-node:hover {
+      transform: scale(1.12) translateY(-6px) !important;
+      z-index: 3;
+    }
+
+    .star-node {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--glass);
+      border: 1px solid var(--glass-brd);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      margin-bottom: 14px;
+      transition: box-shadow .3s, border-color .3s;
+    }
+
+    .const-node.lit .star-node {
+      animation: nodePulse 2.6s ease-in-out infinite;
+      border-color: var(--aurora-2);
+    }
+
+    @keyframes nodePulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 14px rgba(0, 210, 255, .35);
+      }
+
+      50% {
+        box-shadow: 0 0 34px rgba(0, 210, 255, .85), 0 0 60px rgba(255, 110, 199, .35);
+      }
+    }
+
+    .node-ring {
+      position: absolute;
+      inset: -9px;
+      border-radius: 50%;
+      border: 2px dashed rgba(0, 210, 255, .45);
+      animation: spin 7s linear infinite;
+      pointer-events: none;
+    }
+
+    .node-ring.rev {
+      animation-direction: reverse;
+      inset: -16px;
+      border-color: rgba(255, 110, 199, .3);
+      animation-duration: 11s;
+    }
+
+    .const-node h4 {
+      font-size: .98rem;
+      margin-bottom: 4px;
+    }
+
+    .const-node p {
+      font-size: .8rem;
+      color: var(--text-dim);
+      margin: 0;
+      font-weight: 600;
+    }
+
+    footer {
+      padding: 50px 24px 80px;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: .85rem;
+    }
+
+    footer a {
+      text-decoration: underline;
+      opacity: .8;
+    }
+
+    /* ---------- Quiz ---------- */
+    .quiz-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 30px 20px 80px;
+    }
+
+    .progressbar {
+      height: 10px;
+      border-radius: 100px;
+      background: var(--glass);
+      border: 1px solid var(--glass-brd);
+      overflow: hidden;
+      margin-bottom: 34px;
+    }
+
+    .progressbar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--aurora-2), var(--aurora-1));
+      border-radius: 100px;
+      transition: width .5s ease;
+    }
+
+    .qcard {
+      padding: 38px 30px;
+      text-align: center;
+    }
+
+    .qcard .qnum {
+      color: var(--aurora-2);
+      font-weight: 800;
+      font-size: .9rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .qcard h2 {
+      font-size: 1.5rem;
+      margin-bottom: 30px;
+    }
+
+    .opt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media(max-width:560px) {
+      .opt-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt {
+      padding: 22px 16px;
+      text-align: center;
+      border-radius: 18px;
+      background: var(--glass);
+      border: 1px solid var(--glass-brd);
+      transition: all .18s ease;
+    }
+
+    .opt:hover {
+      transform: translateY(-4px) scale(1.02);
+      border-color: var(--aurora-2);
+      background: rgba(0, 210, 255, .12);
+    }
+
+    .opt .icon {
+      font-size: 2.2rem;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .opt .txt {
+      font-weight: 800;
+      font-size: 1.02rem;
+    }
+
+    .opt.chosen {
+      border-color: var(--gold);
+      background: rgba(255, 201, 74, .18);
+    }
+
+    /* ---------- Unlock cinematic ---------- */
+    .unlock-stage {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .portal {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .portal::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--aurora-1), var(--aurora-2), var(--aurora-3), var(--gold), var(--aurora-1));
+      animation: spin 5s linear infinite;
+      filter: blur(6px);
+      opacity: .85;
+    }
+
+    .portal::after {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, rgba(255, 255, 255, .9), rgba(20, 20, 60, .9) 70%);
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .avatar-emoji {
+      position: relative;
+      z-index: 2;
+      font-size: 6.4rem;
+      animation: pop .7s cubic-bezier(.2, 1.6, .4, 1) both;
+      filter: drop-shadow(0 10px 30px rgba(0, 0, 0, .5));
+    }
+
+    @keyframes pop {
+      0% {
+        transform: scale(0) rotate(-30deg);
+        opacity: 0;
+      }
+
+      70% {
+        transform: scale(1.15) rotate(6deg);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(1) rotate(0);
+      }
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      z-index: 60;
+      pointer-events: none;
+      border-radius: 2px;
+    }
+
+    /* ---------- Dashboard ---------- */
+    .dash-hero {
+      padding: 26px 20px;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .dash-top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+
+    .avatar-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .xpwrap {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .xpwrap .lbl {
+      display: flex;
+      justify-content: space-between;
+      font-size: .82rem;
+      font-weight: 800;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+
+    .xpbar {
+      height: 14px;
+      border-radius: 100px;
+      background: rgba(255, 255, 255, .08);
+      overflow: hidden;
+      border: 1px solid var(--glass-brd);
+    }
+
+    .xpbar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), #fff59d);
+      border-radius: 100px;
+      transition: width .6s cubic-bezier(.2, .8, .3, 1);
+    }
+
+    .tabbar {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 28px;
+    }
+
+    .tab {
+      padding: 11px 20px;
+      border-radius: 100px;
+      background: var(--glass);
+      border: 1px solid var(--glass-brd);
+      font-weight: 800;
+      white-space: nowrap;
+      color: var(--text-dim);
+    }
+
+    .tab.active {
+      background: linear-gradient(135deg, var(--aurora-2), var(--aurora-1));
+      color: #0a0e2e;
+    }
+
+    .island-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+    }
+
+    .island {
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+      transition: transform .2s;
+    }
+
+    .island:hover {
+      transform: translateY(-6px);
+    }
+
+    .island.locked {
+      opacity: .72;
+    }
+
+    .island.locked:hover {
+      transform: none;
+    }
+
+    .island .glow {
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      filter: blur(50px);
+      opacity: .5;
+      top: -40px;
+      right: -40px;
+    }
+
+    .island h3 {
+      font-size: 1.3rem;
+      margin: 14px 0 4px;
+    }
+
+    .island p {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: .88rem;
+      margin-bottom: 18px;
+    }
+
+    .home-tag {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--gold);
+      color: #3a2400;
+      font-weight: 800;
+      font-size: .7rem;
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 16px;
+    }
+
+    .badge-item {
+      padding: 18px 10px;
+      text-align: center;
+      opacity: .35;
+      filter: grayscale(1);
+    }
+
+    .badge-item.earned {
+      opacity: 1;
+      filter: none;
+    }
+
+    .badge-item .bicon {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .badge-item .bname {
+      font-weight: 800;
+      font-size: .82rem;
+    }
+
+    .gem-shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+    }
+
+    .shop-item {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .shop-item .sicon {
+      font-size: 2.4rem;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .shop-item button {
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 12px;
+    }
+
+    .pet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 18px;
+    }
+
+    .pet-card {
+      padding: 22px;
+      text-align: center;
+    }
+
+    .pet-card .picon {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .lb-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      margin-bottom: 10px;
+      background: var(--glass);
+      border: 1px solid var(--glass-brd);
+    }
+
+    .lb-rank {
+      font-family: 'Space Grotesk';
+      font-weight: 700;
+      width: 28px;
+      text-align: center;
+      color: var(--text-dim);
+    }
+
+    .lb-row.me {
+      border-color: var(--gold);
+      background: rgba(255, 201, 74, .12);
+    }
+
+    .parent-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 22px;
+    }
+
+    @media(max-width:800px) {
+      .parent-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .trait-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .trait-bar-row .tname {
+      width: 130px;
+      font-weight: 800;
+      font-size: .86rem;
+      flex-shrink: 0;
+    }
+
+    .trait-bar-track {
+      flex: 1;
+      height: 10px;
+      border-radius: 100px;
+      background: rgba(255, 255, 255, .08);
+      overflow: hidden;
+    }
+
+    .trait-bar-fill {
+      height: 100%;
+      border-radius: 100px;
+      background: linear-gradient(90deg, var(--aurora-2), var(--aurora-3));
+    }
+
+    /* ---------- Games ---------- */
+    .game-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 26px 20px 80px;
+      text-align: center;
+    }
+
+    .simon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      max-width: 340px;
+      margin: 26px auto;
+    }
+
+    .simon-cell {
+      aspect-ratio: 1;
+      border-radius: 20px;
+      opacity: .5;
+      transition: opacity .15s, transform .1s;
+    }
+
+    .simon-cell.lit {
+      opacity: 1;
+      transform: scale(.96);
+      box-shadow: 0 0 30px currentColor;
+    }
+
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 400px;
+      margin: 22px auto;
+    }
+
+    .match-card {
+      aspect-ratio: 1;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      background: var(--glass);
+      border: 1px solid var(--glass-brd);
+      transition: transform .3s;
+    }
+
+    .match-card.flipped,
+    .match-card.matched {
+      background: rgba(0, 210, 255, .15);
+      border-color: var(--aurora-2);
+    }
+
+    .debate-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: var(--glass);
+      border: 1px solid var(--glass-brd);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .debate-opt:hover {
+      border-color: var(--gold);
+      background: rgba(255, 201, 74, .1);
+    }
+
+    canvas#paintCanvas {
+      border-radius: 18px;
+      border: 1px solid var(--glass-brd);
+      background: #fff;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .swatch {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, .4);
+      display: inline-block;
+      margin: 4px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 14px 26px;
+      border-radius: 100px;
+      font-weight: 800;
+      z-index: 100;
+      animation: toastIn .3s ease both;
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+
+    .share-card-preview {
+      width: 280px;
+      height: 360px;
+      border-radius: 26px;
+      margin: 0 auto 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .share-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .9rem;
+    }
+
+    .admin-table th,
+    .admin-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--glass-brd);
+    }
+
+    .admin-table th {
+      color: var(--text-dim);
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    input.admtxt {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid var(--glass-brd);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .stat-card {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .stat-card .num {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--aurora-2);
+    }
+
+    /* ============ NEW: fact modal ============ */
+    .fact-modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(4, 6, 26, .72);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: fadeIn .25s ease both;
+    }
+
+    .fact-modal {
+      max-width: 420px;
+      padding: 30px;
+      text-align: center;
+      position: relative;
+      animation: pop .4s cubic-bezier(.2, 1.4, .4, 1) both;
+    }
+
+    .fact-modal .fm-icon {
+      font-size: 3rem;
+      margin-bottom: 14px;
+      display: inline-block;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .fact-modal h3 {
+      margin-bottom: 12px;
+      font-size: 1.2rem;
+    }
+
+    .fact-modal p {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: .95rem;
+      line-height: 1.5;
+    }
+
+    .fact-modal .fm-close {
+      margin-top: 22px;
+    }
+
+    .fm-sparkle {
+      position: absolute;
+      font-size: 1rem;
+      animation: float 2.4s ease-in-out infinite;
+      opacity: .7;
+    }
+
+    /* ============ NEW: clickable cosmic node (stars/planets) ============ */
+    .cosmic-node {
+      cursor: pointer;
+      transition: transform .2s ease, filter .2s ease;
+    }
+
+    .cosmic-node:hover {
+      transform: scale(1.18);
+      filter: drop-shadow(0 0 14px rgba(255, 255, 255, .7));
+    }
+
+    /* ============ NEW: hero orbit system ============ */
+    .orbit-system {
+      position: relative;
+      width: 100%;
+      max-width: 920px;
+      height: 420px;
+      margin: 60px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .blackhole-core {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 50%, #000 40%, #0a0020 70%);
+      z-index: 5;
+      cursor: pointer;
+      box-shadow: 0 0 60px 10px rgba(108, 92, 231, .5);
+    }
+
+    .blackhole-core::before {
+      content: '';
+      position: absolute;
+      inset: -22px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--aurora-2), var(--aurora-1), var(--aurora-3), var(--gold), var(--aurora-2));
+      animation: spin 4s linear infinite;
+      filter: blur(9px);
+      opacity: .85;
+      z-index: -1;
+    }
+
+    .blackhole-core::after {
+      content: '';
+      position: absolute;
+      inset: -40px;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 210, 255, .25);
+      animation: spin 9s linear infinite reverse;
+    }
+
+    .bh-label {
+      position: absolute;
+      bottom: -34px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: .72rem;
+      font-weight: 800;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 1px;
+      height: 1px;
+    }
+
+    .orbit-ring .spin-wrap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      animation: spin linear infinite;
+    }
+
+    .orbit-ring .planet-obj {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 1.8rem;
+      transform-origin: center;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, .35));
+    }
+
+    .orbit-path {
+      position: absolute;
+      border: 1px dashed rgba(255, 255, 255, .12);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .rocket-flyby {
+      position: absolute;
+      font-size: 2.2rem;
+      left: -10%;
+      top: 12%;
+      animation: rocketFly 9s linear infinite;
+      filter: drop-shadow(0 6px 14px rgba(0, 210, 255, .6));
+      z-index: 6;
+    }
+
+    @keyframes rocketFly {
+      0% {
+        left: -10%;
+        top: 70%;
+        transform: rotate(35deg);
+      }
+
+      45% {
+        left: 55%;
+        top: 5%;
+        transform: rotate(20deg);
+      }
+
+      55% {
+        left: 60%;
+        top: 5%;
+        transform: rotate(20deg) scaleX(-1);
+      }
+
+      100% {
+        left: 115%;
+        top: 55%;
+        transform: rotate(-25deg) scaleX(-1);
+      }
+    }
+
+    .hero-fact-hint {
+      margin-top: 18px;
+      color: var(--text-dim);
+      font-size: .85rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+
+    /* ============ NEW: Cosmic Playground ============ */
+    .playground-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media(max-width:820px) {
+      .playground-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .toy-panel {
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .toy-panel h3 {
+      margin-bottom: 6px;
+    }
+
+    .toy-panel p.desc {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: .88rem;
+      margin-bottom: 16px;
+    }
+
+    .antigrav-zone {
+      position: relative;
+      height: 280px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid var(--glass-brd);
+      overflow: hidden;
+    }
+
+    .ag-obj {
+      position: absolute;
+      font-size: 1.9rem;
+      cursor: grab;
+      user-select: none;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .4));
+    }
+
+    .ag-obj:active {
+      cursor: grabbing;
+    }
+
+    canvas#blackholeCanvas {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid var(--glass-brd);
+      background: #04061c;
+      touch-action: none;
+    }
+
+    .fact-stars-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .fact-star-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--glass);
+      border: 1px solid var(--glass-brd);
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fact-star-btn:hover {
+      background: rgba(255, 201, 74, .18);
+      border-color: var(--gold);
+    }
+
+    /* ============ NEW: warp transition ============ */
+    .warp-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      pointer-events: none;
+      opacity: 0;
+      background: repeating-linear-gradient(100deg, rgba(255, 255, 255, 0) 0 6px, rgba(0, 210, 255, .22) 6px 8px, rgba(255, 255, 255, 0) 8px 24px);
+      transition: opacity .18s ease;
+    }
+
+    .warp-overlay.show {
+      opacity: 1;
+      animation: warpMove .26s linear;
+    }
+
+    @keyframes warpMove {
+      from {
+        background-position: 0 0;
+      }
+
+      to {
+        background-position: 700px 0;
+      }
+    }
+
+    /* ============ NEW: quiz progress rocket ============ */
+    .progress-rocket {
+      position: absolute;
+      top: -13px;
+      font-size: 1.15rem;
+      transition: left .5s ease;
+      transform: translateX(-50%) rotate(90deg);
+    }
+
+    /* ============ NEW: 3D tilt handled via inline transform; add smooth transition ============ */
+    .opt {
+      transition: transform .12s ease, border-color .18s ease, background .18s ease;
+    }
+
+    /* ============ NEW: backstory cutscene ============ */
+    .story-stage {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .story-deco {
+      position: absolute;
+      pointer-events: none;
+      opacity: .55;
+    }
+
+    .story-bg-builder .deco-gear {
+      animation: gearSpin 5s linear infinite;
+      font-size: 2.4rem;
+    }
+
+    @keyframes gearSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .story-bg-creator .deco-drip {
+      animation: dripFall 4s ease-in infinite;
+      font-size: 1.8rem;
+    }
+
+    @keyframes dripFall {
+      0% {
+        transform: translateY(-40px);
+        opacity: 0;
+      }
+
+      20% {
+        opacity: .7;
+      }
+
+      100% {
+        transform: translateY(340px);
+        opacity: 0;
+      }
+    }
+
+    .story-bg-explorer .deco-twinkle {
+      animation: twinkle 2.2s ease-in-out infinite;
+      font-size: 1.4rem;
+    }
+
+    @keyframes twinkle {
+
+      0%,
+      100% {
+        opacity: .25;
+        transform: scale(.8);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.15);
+      }
+    }
+
+    .story-bg-leader .deco-flag {
+      animation: flagWave 2.4s ease-in-out infinite;
+      font-size: 2.6rem;
+      transform-origin: left center;
+    }
+
+    @keyframes flagWave {
+
+      0%,
+      100% {
+        transform: rotate(-6deg);
+      }
+
+      50% {
+        transform: rotate(6deg);
+      }
+    }
+
+    .story-card {
+      max-width: 520px;
+      padding: 40px 32px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .story-icon {
+      font-size: 4rem;
+      margin-bottom: 18px;
+      animation: pop .5s ease both;
+      display: inline-block;
+    }
+
+    .story-text {
+      font-size: 1.12rem;
+      font-weight: 700;
+      min-height: 90px;
+      color: var(--text);
+    }
+
+    .story-dots {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin: 20px 0;
+    }
+
+    .story-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .25);
+    }
+
+    .story-dot.active {
+      background: var(--gold);
+    }
+
+    /* ============ NEW: time freeze ============ */
+    body.time-frozen * {
+      animation-play-state: paused !important;
+    }
+
+    /* ============ PERF FIX: disable expensive backdrop-filter blur while
+   physics-target elements are mid-transition (this was the main cause
+   of the lag — animating transform on many blurred glass cards forces
+   the browser to resample the blur every frame) ============ */
+    body.fx-mode .physics-target {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    body.fx-mode .physics-target * {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    /* ============ NEW: game reskins ============ */
+    .floaty-deco {
+      position: absolute;
+      pointer-events: none;
+      opacity: .35;
+      font-size: 1.6rem;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    #navigatorCanvas {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid var(--glass-brd);
+      background: #04061c;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .hud-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="stars"></canvas>
+  <div id="toastHost"></div>
+  <div id="modalHost"></div>
+  <div id="app"></div>
+
+  <script>
+    /* ============================================================
+       SKILLMASTER — single-file cosmic learning universe
+       ============================================================ */
+
+    /* ---------- Starfield background ---------- */
+    (function () {
+      const c = document.getElementById('stars'), ctx = c.getContext('2d');
+      let W, H, stars = [];
+      function size() {
+        W = c.width = innerWidth; H = c.height = innerHeight;
+        stars = Array.from({ length: 140 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.4 + .3, s: Math.random() * .5 + .15, tw: Math.random() * Math.PI * 2 }));
+      }
+      function draw(t) {
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = '#080B2A'; ctx.fillRect(0, 0, W, H);
+        for (const s of stars) {
+          const a = .5 + .5 * Math.sin(t * .001 * s.s + s.tw);
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 7);
+          ctx.fillStyle = 'rgba(255,255,255,' + (0.3 + 0.6 * a) + ')'; ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+      addEventListener('resize', size); size(); requestAnimationFrame(draw);
+    })();
+
+    /* ---------- Sound (WebAudio beeps, no assets needed) ---------- */
+    const Snd = (function () {
+      let ctx = null;
+      function ensure() { if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { } } return ctx; }
+      function beep(freq, dur, type, vol) {
+        if (S.muted) return;
+        const a = ensure(); if (!a) return;
+        const o = a.createOscillator(), g = a.createGain();
+        o.type = type || 'sine'; o.frequency.value = freq;
+        g.gain.value = (vol || 0.06);
+        o.connect(g); g.connect(a.destination);
+        o.start();
+        g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + dur);
+        o.stop(a.currentTime + dur);
+      }
+      return {
+        click: () => beep(520, .08, 'sine', 0.05),
+        select: () => beep(720, .12, 'triangle', 0.06),
+        xp: () => { beep(880, .1, 'sine', 0.07); setTimeout(() => beep(1180, .14, 'sine', 0.07), 90); },
+        unlock: () => { [660, 880, 1100, 1320].forEach((f, i) => setTimeout(() => beep(f, .22, 'sine', 0.08), i * 120)); },
+        error: () => beep(160, .2, 'sawtooth', 0.05),
+        win: () => { [520, 660, 780, 1040].forEach((f, i) => setTimeout(() => beep(f, .16, 'triangle', 0.07), i * 100)); }
+      };
+    })();
+
+    /* ---------- Toast ---------- */
+    function toast(msg, color) {
+      const el = document.createElement('div');
+      el.className = 'toast glass'; el.style.color = color || 'var(--text)';
+      el.textContent = msg;
+      document.getElementById('toastHost').appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    /* ---------- Fun facts + modal ---------- */
+    const SPACE_FACTS = [
+      { icon: '🕳️', title: 'Black Holes', text: 'A black hole\'s gravity is so strong that not even light can escape once it crosses the event horizon.' },
+      { icon: '🪐', title: 'Saturn', text: 'Saturn is so light for its size that it would float in a bathtub big enough to hold it — it\'s mostly gas!' },
+      { icon: '🌕', title: 'Moon Footprints', text: 'Astronaut footprints on the Moon could last millions of years, because there\'s no wind or rain to wash them away.' },
+      { icon: '☀️', title: 'The Sun', text: 'About one million Earths could fit inside the Sun.' },
+      { icon: '⭐', title: 'Neutron Stars', text: 'Some neutron stars spin over 600 times per second — faster than a kitchen blender.' },
+      { icon: '🌌', title: 'Our Galaxy', text: 'There are more stars in the universe than grains of sand on every beach on Earth.' },
+      { icon: '🔇', title: 'Space Silence', text: 'Space is completely silent — sound needs air or matter to travel through, and space is a vacuum.' },
+      { icon: '♀️', title: 'Venus', text: 'A day on Venus is longer than its year — it spins so slowly that one rotation takes longer than one orbit around the Sun.' },
+      { icon: '🚀', title: 'Rocket Speed', text: 'To escape Earth\'s gravity, a rocket must reach about 11 kilometers per second — that\'s over 25,000 mph!' },
+      { icon: '🌠', title: 'Shooting Stars', text: 'A "shooting star" isn\'t a star at all — it\'s a tiny piece of space dust burning up as it enters our atmosphere.' },
+      { icon: '🧊', title: 'Comets', text: 'Comets are sometimes called "dirty snowballs" because they\'re made of ice, dust and rock.' },
+      { icon: '🌍', title: 'Earth\'s Spin', text: 'Earth spins at about 1,670 km/h at the equator — you\'re moving fast right now and don\'t even feel it!' },
+      { icon: '🛰️', title: 'Zero Gravity', text: 'Astronauts don\'t float because there\'s no gravity in orbit — they\'re actually in constant free-fall around the Earth.' },
+      { icon: '🌑', title: 'Far Side of the Moon', text: 'We only ever see one side of the Moon from Earth, because it takes the same time to spin once as it does to orbit us.' },
+      { icon: '🪨', title: 'Asteroid Belt', text: 'The asteroid belt between Mars and Jupiter is so spread out that spacecraft usually pass through without hitting anything.' },
+      { icon: '🌈', title: 'Nebulas', text: 'Nebulas are giant clouds of gas and dust — many are actually nurseries where new stars are being born.' },
+      { icon: '🕳️', title: 'Spaghettification', text: 'Scientists call the stretching effect of falling into a black hole "spaghettification" — yes, really!' },
+      { icon: '💫', title: 'Antigravity', text: 'True antigravity doesn\'t exist yet, but astronauts experience "microgravity" — a near-weightless free-fall that feels like floating.' }
+    ];
+    let factsSeen = new Set();
+    function factModal(icon, title, text) {
+      Snd.select();
+      factsSeen.add(title);
+      if (factsSeen.size >= 5) awardBadge('fact_finder');
+      const host = document.getElementById('modalHost');
+      host.innerHTML = `<div class="fact-modal-overlay" onclick="if(event.target===this) closeFactModal()">
+    <div class="glass fact-modal">
+      <span class="fm-sparkle" style="top:10px;left:16px;">✨</span>
+      <span class="fm-sparkle" style="top:14px;right:20px;animation-delay:.6s;">⭐</span>
+      <div class="fm-icon">${icon}</div>
+      <h3>${title}</h3>
+      <p>${text}</p>
+      <button class="btn btn-primary fm-close" onclick="closeFactModal()">Got it!</button>
+    </div>
+  </div>`;
+    }
+    function closeFactModal() { Snd.click(); document.getElementById('modalHost').innerHTML = ''; }
+    function randomFact(seedIndex) {
+      const f = SPACE_FACTS[seedIndex % SPACE_FACTS.length];
+      factModal(f.icon, f.title, f.text);
+    }
+
+    /* ---------- Confetti ---------- */
+    function confettiBurst(n) {
+      const colors = ['#00D2FF', '#6C5CE7', '#FF6EC7', '#FFC94A', '#34D399'];
+      for (let i = 0; i < (n || 60); i++) {
+        const p = document.createElement('div');
+        p.className = 'confetti-piece';
+        const size = 6 + Math.random() * 8;
+        p.style.width = size + 'px'; p.style.height = size * (Math.random() > .5 ? 1 : 2.2) + 'px';
+        p.style.left = (Math.random() * 100) + 'vw';
+        p.style.background = colors[Math.floor(Math.random() * colors.length)];
+        p.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+        document.body.appendChild(p);
+        const dur = 2200 + Math.random() * 1800;
+        p.animate([
+          { transform: p.style.transform + ' translateY(0)', opacity: 1 },
+          { transform: 'translateY(' + (innerHeight + 60) + 'px) rotate(' + (Math.random() * 720 - 360) + 'deg)', opacity: 0.9 }
+        ], { duration: dur, easing: 'cubic-bezier(.2,.6,.4,1)' });
+        setTimeout(() => p.remove(), dur);
+      }
+    }
+
+    /* ============================================================
+       STATE
+       ============================================================ */
+    const AVATARS = {
+      builder: {
+        name: 'Builder', icon: '🤖', color: 'var(--builder)', grad: 'linear-gradient(135deg,#4FA8FF,#1a5fb4)',
+        tag: 'The Engineer', mission: 'Builds the machines that power the whole galaxy.',
+        backstory: 'Raised in a workshop orbiting a gas giant, Builder can turn any pile of scrap into a working invention.',
+        skills: ['Robotics', 'Coding', 'Physics', 'Puzzle-Solving'], voice: '"Let\'s build something amazing!"'
+      },
+      creator: {
+        name: 'Creator', icon: '🎨', color: 'var(--creator)', grad: 'linear-gradient(135deg,#C084FC,#7c3aed)',
+        tag: 'The Artist', mission: 'Fills the universe with color, music and story.',
+        backstory: 'Creator paints nebulas for fun and once turned an entire moon into a mural.',
+        skills: ['Design', 'Music', 'Storytelling', 'Animation'], voice: '"Every idea deserves color!"'
+      },
+      explorer: {
+        name: 'Explorer', icon: '🚀', color: 'var(--explorer)', grad: 'linear-gradient(135deg,#34D399,#059669)',
+        tag: 'The Scientist', mission: 'Charts unknown worlds and uncovers how things work.',
+        backstory: 'Explorer has visited 12 moons, tamed a comet, and still has a long list of questions.',
+        skills: ['Science', 'Space', 'Nature', 'Discovery'], voice: '"What\'s over that horizon?"'
+      },
+      leader: {
+        name: 'Leader', icon: '👑', color: 'var(--leader)', grad: 'linear-gradient(135deg,#FF9F5A,#ea580c)',
+        tag: 'The Captain', mission: 'Rallies every crew and keeps the mission on course.',
+        backstory: 'Leader has commanded starship crews since age nine and never loses a teammate to doubt.',
+        skills: ['Communication', 'Strategy', 'Teamwork', 'Confidence'], voice: '"Together, we\'ve got this!"'
+      }
+    };
+
+    const BADGE_DEFS = [
+      { id: 'first_quiz', icon: '🧭', name: 'First Quiz' },
+      { id: 'avatar_unlocked', icon: '🌟', name: 'Awakened' },
+      { id: 'curious_mind', icon: '🔎', name: 'Curious Mind' },
+      { id: 'circuit_champ', icon: '⚡', name: 'Circuit Champ' },
+      { id: 'art_star', icon: '🖌️', name: 'Art Star' },
+      { id: 'void_voyager', icon: '🕳️', name: 'Void Voyager' },
+      { id: 'debate_hero', icon: '🗣️', name: 'Fleet Commander' },
+      { id: 'first_pet', icon: '🐾', name: 'Pet Parent' },
+      { id: 'gem_collector', icon: '💎', name: 'Gem Collector' },
+      { id: 'level_5', icon: '🎖️', name: 'Level 5' },
+      { id: 'level_10', icon: '🏆', name: 'Level 10' },
+      { id: 'shopper', icon: '🛍️', name: 'First Purchase' },
+      { id: 'cosmic_explorer', icon: '🔭', name: 'Cosmic Explorer' },
+      { id: 'antigrav_pilot', icon: '🌀', name: 'Antigrav Pilot' },
+      { id: 'singularity', icon: '🌌', name: 'Singularity' },
+      { id: 'time_bender', icon: '⏳', name: 'Time Bender' },
+      { id: 'fact_finder', icon: '📖', name: 'Fact Finder' }
+    ];
+
+    const PET_DEFS = [
+      { id: 'robot', icon: '🤖', name: 'Circuit' },
+      { id: 'dragon', icon: '🐲', name: 'Ember' },
+      { id: 'owl', icon: '🦉', name: 'Whistle' },
+      { id: 'fox', icon: '🦊', name: 'Rusty' },
+      { id: 'spacecat', icon: '🐱', name: 'Nova' }
+    ];
+
+    const THEME_DEFS = [
+      { id: 'default', name: 'Nebula', cost: 0, preview: 'linear-gradient(135deg,#6C5CE7,#00D2FF)' },
+      { id: 'sunset', name: 'Solar Flare', cost: 40, preview: 'linear-gradient(135deg,#FF9F5A,#FF6EC7)' },
+      { id: 'forest', name: 'Emerald Moon', cost: 40, preview: 'linear-gradient(135deg,#34D399,#0891b2)' },
+      { id: 'royal', name: 'Royal Comet', cost: 60, preview: 'linear-gradient(135deg,#7c3aed,#C084FC)' }
+    ];
+
+    function freshState() {
+      return {
+        screen: 'landing', history: [],
+        quiz: { active: [], idx: 0, answers: [] },
+        usedQ: new Set(),
+        avatar: null,
+        xp: 0, level: 1, totalXP: 0, gems: 30,
+        badges: [], pets: [], activePet: null,
+        ownedThemes: ['default'], theme: 'default',
+        dashTab: 'islands',
+        muted: false,
+        traitTotals: {},
+        gamesPlayed: {},
+        adminAuthed: false
+      };
+    }
+    let S = freshState();
+
+    function xpForLevel(l) { return 100 + (l - 1) * 40; }
+    function addXP(n) {
+      const prevTotal = S.totalXP || 0;
+      S.totalXP = prevTotal + n;
+      S.xp += n;
+      let leveled = false;
+      while (S.xp >= xpForLevel(S.level)) { S.xp -= xpForLevel(S.level); S.level++; leveled = true; }
+      if (leveled) {
+        Snd.win(); confettiBurst(50); toast('🎉 Level up! Now level ' + S.level, 'var(--gold)');
+        if (S.level >= 5) awardBadge('level_5');
+        if (S.level >= 10) awardBadge('level_10');
+      }
+      checkIslandUnlocks(prevTotal);
+    }
+    const ISLAND_UNLOCK_THRESHOLDS = [0, 40, 100, 180];
+    function islandUnlockOrder() {
+      if (!S.avatar) return Object.keys(AVATARS);
+      return [S.avatar, ...Object.keys(AVATARS).filter(k => k !== S.avatar)];
+    }
+    function isIslandUnlocked(avatarKey) {
+      const order = islandUnlockOrder();
+      const idx = order.indexOf(avatarKey);
+      return (S.totalXP || 0) >= ISLAND_UNLOCK_THRESHOLDS[idx];
+    }
+    function checkIslandUnlocks(prevTotal) {
+      if (!S.avatar) return;
+      const order = islandUnlockOrder();
+      order.forEach((k, i) => {
+        if (i === 0) return;
+        if (prevTotal < ISLAND_UNLOCK_THRESHOLDS[i] && S.totalXP >= ISLAND_UNLOCK_THRESHOLDS[i]) {
+          Snd.win(); toast('🔓 ' + AVATARS[k].name + '\'s Isle unlocked!', 'var(--gold)');
+        }
+      });
+    }
+    function addGems(n) { S.gems += n; if (S.gems >= 100) awardBadge('gem_collector'); }
+    function awardBadge(id) {
+      if (!S.badges.includes(id)) {
+        S.badges.push(id);
+        const def = BADGE_DEFS.find(b => b.id === id);
+        if (def) { toast('🏅 Badge earned: ' + def.name, 'var(--gold)'); }
+      }
+    }
+    function addTrait(t) { S.traitTotals[t] = (S.traitTotals[t] || 0) + 1; }
+
+    /* ============================================================
+       QUESTION BANK (55 questions, 4 avatar-mapped options each)
+       ============================================================ */
+    const RAW_Q = [
+      ["What would you rather build?", ["🏠", "Treehouse", "builder", "Analytical Thinking"], ["🎨", "Art Studio", "creator", "Creativity"], ["🚀", "Rocket Ship", "explorer", "Risk Taking"], ["🏰", "Kingdom", "leader", "Leadership"]],
+      ["Pick a mission for your crew:", ["🔧", "Fix the engine", "builder", "Problem Solving"], ["🎭", "Put on a show", "creator", "Communication"], ["🌋", "Explore the volcano", "explorer", "Curiosity"], ["🤝", "Negotiate with allies", "leader", "Leadership"]],
+      ["Which superpower sounds most fun?", ["🧠", "Invent anything", "builder", "Innovation"], ["🌈", "Bring imagination to life", "creator", "Creativity"], ["🔭", "See through space and time", "explorer", "Curiosity"], ["📢", "Inspire a whole crowd", "leader", "Confidence"]],
+      ["Choose your dream clubhouse gadget:", ["⚙️", "A machine that builds things", "builder", "Innovation"], ["🎼", "An instrument that plays itself", "creator", "Creativity"], ["🛰️", "A telescope to distant galaxies", "explorer", "Curiosity"], ["📣", "A megaphone that unites people", "leader", "Communication"]],
+      ["A robot on your team breaks down. You:", ["🔩", "Take it apart and rebuild it", "builder", "Problem Solving"], ["🖍️", "Repaint it to lift the mood", "creator", "Creativity"], ["🧪", "Test what caused the failure", "explorer", "Analytical Thinking"], ["👥", "Rally the team to help", "leader", "Teamwork"]],
+      ["Your favorite way to learn something new:", ["🛠️", "Take it apart, put it back together", "builder", "Analytical Thinking"], ["🖌️", "Turn it into a drawing or song", "creator", "Creativity"], ["📚", "Research it from every angle", "explorer", "Curiosity"], ["🗣️", "Talk it through with friends", "leader", "Communication"]],
+      ["Pick a planet to visit first:", ["🏗️", "One made entirely of machines", "builder", "Innovation"], ["🎪", "One full of color and music", "creator", "Creativity"], ["🌌", "An unmapped mystery world", "explorer", "Risk Taking"], ["🏛️", "One that needs a new leader", "leader", "Leadership"]],
+      ["Your spaceship needs a new part. You:", ["🧰", "Design and 3D-print it", "builder", "Innovation"], ["🎨", "Decorate it so it feels like home", "creator", "Creativity"], ["🔬", "Study which material works best", "explorer", "Analytical Thinking"], ["📋", "Assign crew members to help build it", "leader", "Leadership"]],
+      ["What's the best kind of surprise?", ["⚡", "A gadget that actually works", "builder", "Innovation"], ["🎁", "A handmade gift", "creator", "Creativity"], ["🗺️", "A hidden treasure map", "explorer", "Curiosity"], ["🎉", "A party that brings everyone together", "leader", "Communication"]],
+      ["Pick a weekend project:", ["🚲", "Build a go-kart", "builder", "Problem Solving"], ["📽️", "Make a stop-motion film", "creator", "Creativity"], ["🔎", "Start a bug collection", "explorer", "Curiosity"], ["🏕️", "Organize a neighborhood event", "leader", "Leadership"]],
+      ["A puzzle box won't open. You:", ["🔧", "Examine every hinge and lock", "builder", "Analytical Thinking"], ["💡", "Imagine a clever workaround", "creator", "Innovation"], ["🧭", "Try a totally new approach nobody's tried", "explorer", "Risk Taking"], ["🙋", "Ask around for hints and combine ideas", "leader", "Teamwork"]],
+      ["Choose a job for a day:", ["👷", "Engineer", "builder", "Problem Solving"], ["🎬", "Film director", "creator", "Creativity"], ["🧑‍🚀", "Astronaut", "explorer", "Risk Taking"], ["🏅", "Team captain", "leader", "Leadership"]],
+      ["Pick your ideal treehouse feature:", ["⚙️", "A working elevator you built", "builder", "Innovation"], ["🖼️", "Wall murals you painted", "creator", "Creativity"], ["🔭", "A rooftop observatory", "explorer", "Curiosity"], ["📯", "A meeting hall for the whole street", "leader", "Communication"]],
+      ["Something in class doesn't make sense. You:", ["📐", "Break it into smaller steps", "builder", "Analytical Thinking"], ["🎨", "Turn it into a doodle or story", "creator", "Creativity"], ["❓", "Ask a dozen follow-up questions", "explorer", "Curiosity"], ["🧑‍🏫", "Explain it to a friend to understand it better", "leader", "Communication"]],
+      ["Choose your team's next challenge:", ["🧱", "Build the tallest tower", "builder", "Innovation"], ["🎵", "Compose the team anthem", "creator", "Creativity"], ["🗺️", "Map an unexplored area", "explorer", "Curiosity"], ["🏆", "Plan the winning strategy", "leader", "Decision Making"]],
+      ["Your favorite recess activity:", ["🔨", "Building forts", "builder", "Problem Solving"], ["🖍️", "Chalk art competitions", "creator", "Creativity"], ["🐛", "Bug and rock hunting", "explorer", "Curiosity"], ["⚽", "Organizing the game teams", "leader", "Leadership"]],
+      ["Pick a book to read first:", ["🤖", "How Machines Work", "builder", "Analytical Thinking"], ["🎭", "A Story of Magic and Wonder", "creator", "Creativity"], ["🌍", "Mysteries of the Deep Ocean", "explorer", "Curiosity"], ["👑", "Tales of Great Leaders", "leader", "Leadership"]],
+      ["Your group project is behind schedule. You:", ["🔩", "Fix the trickiest part yourself", "builder", "Problem Solving"], ["🎨", "Make it more fun to finish", "creator", "Innovation"], ["🧪", "Find a faster new method", "explorer", "Risk Taking"], ["📅", "Organize everyone's tasks", "leader", "Decision Making"]],
+      ["Choose a gadget for your backpack:", ["🔦", "A multitool", "builder", "Problem Solving"], ["🎧", "A sketchbook or music player", "creator", "Creativity"], ["🧭", "A compass and notebook", "explorer", "Curiosity"], ["📻", "A walkie-talkie to coordinate friends", "leader", "Communication"]],
+      ["Pick your dream field trip:", ["🏭", "A robotics factory", "builder", "Innovation"], ["🖼️", "An art museum", "creator", "Creativity"], ["🌋", "A volcano observatory", "explorer", "Risk Taking"], ["🏛️", "City hall to meet the mayor", "leader", "Leadership"]],
+      ["What makes you proudest?", ["🛠️", "Fixing something that was broken", "builder", "Problem Solving"], ["🎨", "Making something beautiful", "creator", "Creativity"], ["🔬", "Discovering something new", "explorer", "Curiosity"], ["🤝", "Helping a team succeed", "leader", "Teamwork"]],
+      ["Choose how to solve a group disagreement:", ["📊", "Lay out the facts logically", "builder", "Analytical Thinking"], ["🎨", "Suggest a creative compromise", "creator", "Innovation"], ["🧠", "Ask questions until you understand both sides", "explorer", "Curiosity"], ["🗳️", "Guide the group to a fair decision", "leader", "Decision Making"]],
+      ["Pick a costume for the school play:", ["🤖", "Robot inventor", "builder", "Innovation"], ["🧝", "Magical artist", "creator", "Creativity"], ["🧑‍🚀", "Space explorer", "explorer", "Risk Taking"], ["🦸", "Heroic captain", "leader", "Confidence"]],
+      ["Your favorite kind of game:", ["🧩", "Puzzle and building games", "builder", "Analytical Thinking"], ["🎨", "Creative sandbox games", "creator", "Creativity"], ["🗺️", "Open-world exploring games", "explorer", "Curiosity"], ["⚔️", "Team strategy games", "leader", "Decision Making"]],
+      ["A new kid joins your class. You:", ["🔧", "Show them how something in class works", "builder", "Problem Solving"], ["🎨", "Invite them to draw or make something together", "creator", "Communication"], ["❓", "Ask them about where they're from", "explorer", "Curiosity"], ["🤝", "Introduce them to everyone", "leader", "Leadership"]],
+      ["Choose your ideal Saturday:", ["⚙️", "Inventing a gadget", "builder", "Innovation"], ["🎼", "Writing a song or story", "creator", "Creativity"], ["🏞️", "Hiking somewhere new", "explorer", "Risk Taking"], ["🎪", "Hosting a get-together", "leader", "Communication"]],
+      ["Pick a tool for a science fair project:", ["🔬", "A circuit kit", "builder", "Analytical Thinking"], ["🎨", "Paint and props for the display", "creator", "Creativity"], ["📓", "A field notebook", "explorer", "Curiosity"], ["🎤", "A microphone to present it", "leader", "Confidence"]],
+      ["Something unexpected breaks your plan. You:", ["🔧", "Rebuild the plan piece by piece", "builder", "Problem Solving"], ["💡", "Improvise something new on the spot", "creator", "Innovation"], ["🚪", "See it as a chance to try something different", "explorer", "Risk Taking"], ["🧭", "Calmly decide the next best step", "leader", "Decision Making"]],
+      ["Pick a mural theme for your school wall:", ["⚙️", "Machines and inventions", "builder", "Innovation"], ["🌈", "Colors and imagination", "creator", "Creativity"], ["🌌", "Space and galaxies", "explorer", "Curiosity"], ["🤝", "Friendship and teamwork", "leader", "Teamwork"]],
+      ["Your favorite subject tends to be:", ["➗", "Math & Engineering", "builder", "Analytical Thinking"], ["🎨", "Art & Music", "creator", "Creativity"], ["🔬", "Science & Nature", "explorer", "Curiosity"], ["📖", "Social Studies & Debate", "leader", "Communication"]],
+      ["Choose a way to help your neighborhood:", ["🔨", "Fix something that's broken", "builder", "Problem Solving"], ["🖌️", "Paint a mural to brighten it up", "creator", "Creativity"], ["🌳", "Study and protect the local wildlife", "explorer", "Curiosity"], ["📣", "Organize a clean-up team", "leader", "Leadership"]],
+      ["Your ideal robot companion would:", ["⚙️", "Help you build things faster", "builder", "Innovation"], ["🎨", "Help you create art and music", "creator", "Creativity"], ["🔭", "Help you discover new places", "explorer", "Curiosity"], ["📋", "Help you coordinate your team", "leader", "Decision Making"]],
+      ["Pick your favorite type of challenge:", ["🧩", "Logic puzzles", "builder", "Analytical Thinking"], ["🎭", "Creative expression challenges", "creator", "Creativity"], ["🏔️", "Physical or exploring challenges", "explorer", "Risk Taking"], ["🗳️", "Leadership and teamwork challenges", "leader", "Leadership"]],
+      ["Choose a way to celebrate a win:", ["🛠️", "Upgrade your gear for next time", "builder", "Innovation"], ["🎉", "Throw a colorful celebration", "creator", "Creativity"], ["📸", "Document the moment and what you learned", "explorer", "Analytical Thinking"], ["👏", "Thank and celebrate the whole team", "leader", "Teamwork"]],
+      ["Pick a dream invention:", ["🚗", "Self-building vehicle", "builder", "Innovation"], ["🎨", "Machine that paints your dreams", "creator", "Creativity"], ["🌍", "Device that maps unknown lands", "explorer", "Curiosity"], ["🌐", "Tool that helps everyone understand each other", "leader", "Communication"]],
+      ["When facing a tough decision, you:", ["📊", "List pros and cons carefully", "builder", "Analytical Thinking"], ["💭", "Imagine a few creative options first", "creator", "Innovation"], ["🎲", "Trust your gut and try something bold", "explorer", "Risk Taking"], ["🗣️", "Talk it out with people you trust", "leader", "Communication"]],
+      ["Choose your ideal team role:", ["🔧", "The one who builds the plan", "builder", "Problem Solving"], ["🎨", "The one who makes it beautiful", "creator", "Creativity"], ["🧭", "The one who scouts new ideas", "explorer", "Curiosity"], ["🎯", "The one who keeps everyone on track", "leader", "Leadership"]],
+      ["Pick a game show category:", ["⚙️", "How Things Work", "builder", "Analytical Thinking"], ["🎨", "Art & Imagination", "creator", "Creativity"], ["🌌", "Space & Mysteries", "explorer", "Curiosity"], ["👑", "History's Great Leaders", "leader", "Leadership"]],
+      ["What excites you most about the future?", ["🤖", "Smarter machines", "builder", "Innovation"], ["🎬", "New kinds of stories and art", "creator", "Creativity"], ["🚀", "Exploring new worlds", "explorer", "Risk Taking"], ["🌍", "Bringing people together", "leader", "Teamwork"]],
+      ["Choose a way to fix a broken friendship:", ["🧩", "Figure out exactly what went wrong", "builder", "Analytical Thinking"], ["🎁", "Make something thoughtful to say sorry", "creator", "Creativity"], ["💬", "Ask honest questions about how they feel", "explorer", "Curiosity"], ["🤝", "Bring everyone together to talk it out", "leader", "Leadership"]],
+      ["Pick a summer camp:", ["🔧", "Robotics camp", "builder", "Innovation"], ["🎭", "Theater & art camp", "creator", "Creativity"], ["🏕️", "Wilderness expedition camp", "explorer", "Risk Taking"], ["🗳️", "Youth leadership camp", "leader", "Leadership"]],
+      ["Choose your favorite kind of puzzle:", ["🧱", "Building block challenges", "builder", "Analytical Thinking"], ["🖼️", "Pattern & color puzzles", "creator", "Creativity"], ["🗺️", "Treasure-hunt riddles", "explorer", "Curiosity"], ["♟️", "Strategy games with a team", "leader", "Decision Making"]],
+      ["A machine in the school lab is jammed. You:", ["🔧", "Carefully take it apart to find the issue", "builder", "Problem Solving"], ["💡", "Suggest a totally different way to fix it", "creator", "Innovation"], ["🔍", "Investigate what's different from usual", "explorer", "Analytical Thinking"], ["🙋", "Get a few classmates to help solve it together", "leader", "Teamwork"]],
+      ["Pick a way to spend prize money:", ["🛠️", "New building or coding kit", "builder", "Innovation"], ["🎨", "Art or music supplies", "creator", "Creativity"], ["🎒", "Gear for an adventure", "explorer", "Risk Taking"], ["🎁", "Something to share with the whole class", "leader", "Teamwork"]],
+      ["Choose your dream stage:", ["🏗️", "Presenting an invention", "builder", "Confidence"], ["🎤", "Performing an original song", "creator", "Confidence"], ["🔭", "Sharing a big discovery", "explorer", "Curiosity"], ["📣", "Giving a speech that motivates people", "leader", "Confidence"]],
+      ["When you don't know the answer, you:", ["🧮", "Work it out step-by-step", "builder", "Analytical Thinking"], ["🎨", "Sketch out a few ideas", "creator", "Creativity"], ["📚", "Dig deeper with research", "explorer", "Curiosity"], ["🗣️", "Ask someone who might know", "leader", "Communication"]],
+      ["Pick your favorite way to make friends:", ["🛠️", "Build something together", "builder", "Teamwork"], ["🎨", "Create art side by side", "creator", "Creativity"], ["🌲", "Explore somewhere new together", "explorer", "Curiosity"], ["🎉", "Organize a fun group activity", "leader", "Leadership"]],
+      ["Choose a badge you'd be proudest to earn:", ["⚙️", "Master Builder", "builder", "Innovation"], ["🖌️", "Creative Genius", "creator", "Creativity"], ["🔭", "Fearless Explorer", "explorer", "Risk Taking"], ["👑", "Natural-born Leader", "leader", "Confidence"]],
+      ["A big project has too many steps. You:", ["📐", "Break it into a clear checklist", "builder", "Analytical Thinking"], ["🎨", "Make the process fun and imaginative", "creator", "Innovation"], ["🚦", "Just start and adjust as you go", "explorer", "Risk Taking"], ["📋", "Divide the tasks across the team", "leader", "Decision Making"]],
+      ["Pick a class pet responsibility:", ["🏗️", "Build it a better habitat", "builder", "Problem Solving"], ["🎨", "Design its name tag and decorations", "creator", "Creativity"], ["📔", "Track and study its behavior", "explorer", "Curiosity"], ["📅", "Organize the feeding schedule for the class", "leader", "Leadership"]],
+      ["Choose your ideal weekend invention fair booth:", ["🤖", "Working robot demo", "builder", "Innovation"], ["🎨", "Interactive art wall", "creator", "Creativity"], ["🔭", "Mini planetarium", "explorer", "Curiosity"], ["🎤", "Live pitch and Q&A", "leader", "Communication"]],
+      ["What kind of story do you like best?", ["🤖", "One with clever inventions", "builder", "Innovation"], ["🎨", "One with magic and imagination", "creator", "Creativity"], ["🌍", "One about brave discovery", "explorer", "Risk Taking"], ["👑", "One about a hero uniting others", "leader", "Leadership"]],
+      ["Pick how you'd rather be remembered:", ["🛠️", "As someone who built cool things", "builder", "Innovation"], ["🎨", "As someone who made things beautiful", "creator", "Creativity"], ["🔭", "As someone who discovered something new", "explorer", "Curiosity"], ["🤝", "As someone who brought people together", "leader", "Leadership"]],
+      ["Choose your team's victory celebration:", ["⚙️", "Show off the finished build", "builder", "Confidence"], ["🎉", "Put on a mini performance", "creator", "Creativity"], ["📸", "Share what you all discovered", "explorer", "Communication"], ["🏆", "Give a shout-out to every teammate", "leader", "Teamwork"]],
+      ["Your ideal SkillMaster dorm room has:", ["🧰", "A full workshop corner", "builder", "Innovation"], ["🎨", "An art and music corner", "creator", "Creativity"], ["🔭", "A telescope and star charts", "explorer", "Curiosity"], ["🚩", "A big table for team meetings", "leader", "Leadership"]]
+    ];
+    const QUESTIONS = RAW_Q.map((row, i) => ({
+      id: i, q: row[0],
+      opts: row.slice(1).map(o => ({ icon: o[0], text: o[1], avatar: o[2], trait: o[3] }))
+    }));
+
+    /* ============================================================
+       MINI-GAME DEFINITIONS (used across islands)
+       ============================================================ */
+    const GAME_META = {
+      circuit: { name: 'Zero-G Circuit Lab', icon: '⚡', avatar: 'builder', desc: 'Repeat the glowing sequence while parts float in zero gravity.' },
+      paint: { name: 'Nova Painting Studio', icon: '🖌️', avatar: 'creator', desc: 'Paint anything you can imagine with a trailing stardust brush.' },
+      blackhole: { name: 'Black Hole Navigator', icon: '🕳️', avatar: 'explorer', desc: 'Pilot your ship, dodge the pull, and collect drifting stars.' },
+      debate: { name: 'Fleet Command Arena', icon: '🗣️', avatar: 'leader', desc: 'Pick the strongest call in 5 high-stakes crew scenarios.' }
+    };
+
+    /* ============================================================
+       NAVIGATION
+       ============================================================ */
+    function stopAllLoops() {
+      if (window._navRAF) { cancelAnimationFrame(window._navRAF); window._navRAF = null; }
+      if (window._navInterval) { clearInterval(window._navInterval); window._navInterval = null; }
+    }
+    function goTo(screen, opts) {
+      stopAllLoops();
+      S.history.push(S.screen);
+      S.screen = screen;
+      Object.assign(S, opts || {});
+      render();
+      window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+    }
+    /* Like goTo, but does NOT add the current screen to history — used when
+       leaving a completed section (finished quiz, finished story) so the
+       Back button can never return into it again. */
+    function goToReplace(screen, opts) {
+      stopAllLoops();
+      S.screen = screen;
+      Object.assign(S, opts || {});
+      render();
+      window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+    }
+    function goBack() {
+      Snd.click();
+      stopAllLoops();
+      const prev = S.history.pop();
+      if (prev) { S.screen = prev; render(); window.scrollTo(0, 0); }
+      else { S.screen = 'landing'; render(); }
+    }
+
+    /* ============================================================
+       RENDER ROOT
+       ============================================================ */
+    function render() {
+      const app = document.getElementById('app');
+      let html = '';
+      switch (S.screen) {
+        case 'landing': html = renderLanding(); break;
+        case 'quiz': html = renderQuiz(); break;
+        case 'unlock': html = renderUnlock(); break;
+        case 'share': html = renderShare(); break;
+        case 'dashboard': html = renderDashboard(); break;
+        case 'game': html = renderGame(); break;
+        case 'admin': html = renderAdmin(); break;
+        case 'backstory': html = renderBackstory(); break;
+        default: html = renderLanding();
+      }
+      app.innerHTML = html;
+      afterRender();
+    }
+
+    function topBar(title, backAction) {
+      return `<div class="topbar">
+    <button class="backbtn" onclick="${backAction || 'goBack()'}">← Back</button>
+    <div style="font-weight:800;font-family:'Baloo 2';">${title || ''}</div>
+    <div class="spacer"></div>
+    ${S.avatar ? `<div class="pill">${AVATARS[S.avatar].icon} ${AVATARS[S.avatar].name}</div>
+    <div class="pill">✨ Lv ${S.level}</div>
+    <div class="pill">💎 ${S.gems}</div>` : ''}
+    <button class="mutebtn" onclick="goPlayground()" title="Cosmic Playground">🌀</button>
+    <button class="mutebtn" onclick="toggleMute()" title="Mute sounds">${S.muted ? '🔇' : '🔊'}</button>
+  </div>`;
+    }
+    function toggleMute() { S.muted = !S.muted; render(); }
+
+    /* ============================================================
+       LANDING PAGE
+       ============================================================ */
+    function renderLanding() {
+      return `
+  <div class="screen">
+  <div class="orbit-nav physics-target">
+    <div class="logo"><span class="dot"></span> SkillMaster</div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn btn-ghost" style="padding:9px 18px;font-size:.85rem;" onclick="scrollToId('playground')">🌀 Playground</button>
+      <button class="btn btn-ghost" style="padding:9px 18px;font-size:.85rem;" onclick="goTo('admin')">Admin</button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow physics-target">🪐 AI-Powered Learning Adventure · Ages 5–12</div>
+    <h1 class="physics-target">Discover Your Learning Superpower</h1>
+    <p class="sub physics-target">Take a fun AI-powered personality adventure and unlock your unique learning avatar — then explore a galaxy of games built just for you.</p>
+    <div class="hero-btns physics-target">
+      <button class="btn btn-primary" onclick="startQuiz()">🚀 Start Quiz</button>
+      <button class="btn btn-ghost" onclick="scrollToId('howworks')">▶ Watch How It Works</button>
+    </div>
+    <div class="hero-btns" style="margin-top:14px;">
+      <button class="btn btn-gold" onclick="triggerAntigravityDrop()">🌀 Antigravity</button>
+      <button class="btn btn-primary" onclick="triggerBlackHoleSuck()">🕳️ Black Hole</button>
+      <button class="btn btn-ghost" id="freezeBtn" onclick="toggleTimeFreeze()">❄️ Freeze Time</button>
+      <button class="btn btn-ghost" onclick="restorePage()">🔄 Restore</button>
+    </div>
+
+    <div class="orbit-system physics-target">
+      <div class="rocket-flyby">🚀</div>
+      <div class="orbit-path" style="width:180px;height:180px;"></div>
+      <div class="orbit-path" style="width:300px;height:300px;"></div>
+      <div class="orbit-path" style="width:420px;height:420px;"></div>
+
+      <div class="blackhole-core cosmic-node" onclick="randomFact(0)">
+        <div class="bh-label">Click the black hole →</div>
+      </div>
+
+      <div class="orbit-ring"><div class="spin-wrap" style="animation-duration:14s;">
+        <span class="planet-obj cosmic-node" style="left:90px;top:0;background:radial-gradient(circle at 35% 30%,#8dd8ff,#1a5fb4);width:46px;height:46px;" onclick="randomFact(1)">🪐</span>
+      </div></div>
+      <div class="orbit-ring"><div class="spin-wrap" style="animation-duration:22s;animation-direction:reverse;">
+        <span class="planet-obj cosmic-node" style="left:150px;top:20px;background:radial-gradient(circle at 35% 30%,#ffd6ee,#c026a3);width:36px;height:36px;" onclick="randomFact(2)">🌍</span>
+      </div></div>
+      <div class="orbit-ring"><div class="spin-wrap" style="animation-duration:30s;">
+        <span class="planet-obj cosmic-node" style="left:210px;top:180px;background:radial-gradient(circle at 35% 30%,#fff3c4,#f59e0b);width:30px;height:30px;font-size:1.2rem;" onclick="randomFact(3)">⭐</span>
+      </div></div>
+      <div class="orbit-ring"><div class="spin-wrap" style="animation-duration:18s;animation-direction:reverse;">
+        <span class="planet-obj cosmic-node" style="left:0;top:210px;width:34px;height:34px;font-size:1.3rem;" onclick="randomFact(4)">☄️</span>
+      </div></div>
+
+      <div class="center-card glass" style="position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);">
+        <div style="font-size:1.7rem;">🧭</div>
+        <div style="font-weight:800;margin-top:8px;">Your Adventure Begins</div>
+        <div style="color:var(--text-dim);font-size:.85rem;font-weight:600;margin-top:6px;">6 quick questions. One unique avatar. Infinite worlds to explore.</div>
+      </div>
+    </div>
+    <div class="hero-fact-hint physics-target">✨ Tap the black hole and planets for real space facts</div>
+  </div>
+
+  <section>
+    <div class="section-head physics-target">
+      <div class="eyebrow">✨ Why kids love it</div>
+      <h2>A whole galaxy built around how <em>your</em> child learns</h2>
+      <p>Every feature is designed to turn learning into an adventure worth coming back to.</p>
+    </div>
+    <div class="feat-grid">
+      ${featCard('🧬', 'AI Personality Quiz', 'Six adaptive questions reveal how your child thinks, creates and leads.', 'var(--aurora-2)')}
+      ${featCard('🌟', 'Dynamic Avatar', 'A unique companion — Builder, Creator, Explorer or Leader — matched to their strengths.', 'var(--gold)')}
+      ${featCard('🎮', 'Interactive Games', 'Real, playable mini-games for every avatar, not just quizzes.', 'var(--explorer)')}
+      ${featCard('🤖', 'AI Mentor', 'A friendly floating guide that explains, motivates and celebrates wins.', 'var(--builder)')}
+      ${featCard('🏆', 'Leaderboards', 'Friendly competition across friends, school and the globe.', 'var(--leader)')}
+      ${featCard('📊', 'Parent Dashboard', 'Clear reports on strengths, growth areas and weekly progress.', 'var(--creator)')}
+      ${featCard('⚡', 'XP System', 'Every activity earns experience and unlocks new levels.', 'var(--aurora-3)')}
+      ${featCard('🎁', 'Rewards & Gems', 'Loot boxes, daily rewards and a gem shop for pets & themes.', 'var(--aurora-1)')}
+      ${featCard('🥇', 'Badges', '50+ achievements to collect on the way to mastery.', 'var(--gold)')}
+    </div>
+  </section>
+
+  <section id="howworks">
+    <div class="section-head physics-target">
+      <div class="eyebrow">🛰️ The journey</div>
+      <h2>How It Works</h2>
+      <p>One connected path from first click to mastery — every step lights up as you go.</p>
+    </div>
+    <div class="constellation physics-target">
+      <div class="const-line"></div>
+      <div class="const-spark"></div>
+      <div class="const-row">
+        ${constNode('🧭', 'Take Quiz', '6 fun questions', 0)}
+        ${constNode('🌟', 'Unlock Avatar', 'Your match, revealed', 1)}
+        ${constNode('🎮', 'Play Games', 'Worlds built for you', 2)}
+        ${constNode('⚡', 'Earn XP', 'Every action counts', 3)}
+        ${constNode('🚀', 'Level Up', 'New worlds open', 4)}
+        ${constNode('🏆', 'Master Skills', 'Badges & mastery', 5)}
+      </div>
+    </div>
+  </section>
+
+  ${renderPlaygroundSection()}
+
+  <section>
+    <div class="glass physics-target" style="padding:56px 30px;text-align:center;">
+      <h2 style="font-size:2rem;margin-bottom:16px;">Ready to discover your superpower?</h2>
+      <p style="color:var(--text-dim);font-weight:600;margin-bottom:26px;">It only takes six questions to begin the adventure.</p>
+      <button class="btn btn-primary" onclick="startQuiz()">🚀 Start Quiz</button>
+    </div>
+  </section>
+
+  </div>`;
+    }
+    function featCard(icon, title, desc, color) {
+      return `<div class="glass feat-card physics-target">
+    <div class="feat-icon" style="background:${color}22;color:${color};">${icon}</div>
+    <h3>${title}</h3><p>${desc}</p>
+  </div>`;
+    }
+    function constNode(icon, title, sub, idx) {
+      const d = (idx || 0) * 0.22;
+      return `<div class="const-node lit" style="animation-delay:${d}s;">
+    <div class="star-node" style="animation-delay:${d}s;">
+      <span class="node-ring" style="animation-delay:-${d * 2}s;"></span>
+      <span class="node-ring rev" style="animation-delay:-${d * 3}s;"></span>
+      ${icon}
+    </div>
+    <h4>${title}</h4><p>${sub}</p>
+  </div>`;
+    }
+    function scrollToId(id) {
+      if (S.screen !== 'landing') { goTo('landing'); setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 60); return; }
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    }
+    function goPlayground() { Snd.click(); scrollToId('playground'); }
+
+    /* ============================================================
+       QUIZ
+       ============================================================ */
+    function pickQuizSet() {
+      let pool = QUESTIONS.filter(q => !S.usedQ.has(q.id));
+      if (pool.length < 6) { S.usedQ.clear(); pool = QUESTIONS.slice(); }
+      const shuffled = pool.slice().sort(() => Math.random() - 0.5);
+      const set = shuffled.slice(0, 6);
+      set.forEach(q => S.usedQ.add(q.id));
+      return set;
+    }
+    function startQuiz() {
+      Snd.select();
+      const set = pickQuizSet();
+      goTo('quiz', { quiz: { active: set, idx: 0, answers: [] } });
+    }
+    function chooseOption(avatar, trait) {
+      Snd.select();
+      S.quiz.answers[S.quiz.idx] = { avatar: avatar, trait: trait };
+      triggerWarp(() => {
+        if (S.quiz.idx < S.quiz.active.length - 1) {
+          S.quiz.idx++;
+          render();
+        } else {
+          // compute winner fresh from recorded answers (safe even if some were changed going back)
+          const scores = { builder: 0, creator: 0, explorer: 0, leader: 0 };
+          S.quiz.answers.forEach(a => { if (a) scores[a.avatar]++; });
+          S.quiz.answers.forEach(a => { if (a) addTrait(a.trait); });
+          let best = 'builder', bestScore = -1;
+          for (const k in scores) { if (scores[k] > bestScore) { bestScore = scores[k]; best = k; } }
+          S.avatar = best;
+          awardBadge('first_quiz');
+          if ((S.traitTotals['Curiosity'] || 0) >= 2) awardBadge('curious_mind');
+          addXP(20);
+          goToReplace('unlock');
+        }
+      });
+    }
+    function quizBack() {
+      if (S.quiz && S.quiz.idx > 0) {
+        triggerWarp(() => { S.quiz.idx--; render(); });
+      } else {
+        goBack();
+      }
+    }
+    function renderQuiz() {
+      const q = S.quiz.active[S.quiz.idx];
+      const pct = Math.round(((S.quiz.idx) / S.quiz.active.length) * 100);
+      const themeColors = ['var(--aurora-2)', 'var(--aurora-1)', 'var(--aurora-3)', 'var(--gold)', 'var(--explorer)', 'var(--builder)'];
+      const glow = themeColors[S.quiz.idx % themeColors.length];
+      const prevAns = S.quiz.answers[S.quiz.idx];
+      return `<div class="screen" style="background:radial-gradient(circle at 50% 0%, ${glow}22, transparent 60%);transition:background .6s ease;">
+  ${topBar('Personality Quiz', 'quizBack()')}
+  <div class="quiz-wrap">
+    <div style="position:relative;">
+      <div class="progressbar"><div class="progressbar-fill" style="width:${pct}%"></div></div>
+      <div class="progress-rocket" style="left:${pct}%;">🚀</div>
+    </div>
+    <div class="glass qcard">
+      <div class="qnum">Question ${S.quiz.idx + 1} of ${S.quiz.active.length}</div>
+      <h2>${q.q}</h2>
+      <div class="opt-grid">
+        ${q.opts.map(o => `<div class="opt ${prevAns && prevAns.avatar === o.avatar ? 'chosen' : ''}" onclick="chooseOption('${o.avatar}','${o.trait}')">
+          <span class="icon">${o.icon}</span><span class="txt">${o.text}</span>
+        </div>`).join('')}
+      </div>
+    </div>
+    ${S.quiz.idx > 0 ? '<p style="text-align:center;color:var(--text-dim);font-weight:700;font-size:.82rem;margin-top:16px;">← Use Back to revisit the previous question</p>' : ''}
+  </div>
+  </div>`;
+    }
+
+    /* ============================================================
+       UNLOCK CINEMATIC
+       ============================================================ */
+    function renderUnlock() {
+      const a = AVATARS[S.avatar];
+      setTimeout(() => { confettiBurst(90); Snd.unlock(); awardBadge('avatar_unlocked'); }, 200);
+      return `<div class="screen unlock-stage">
+    <div class="eyebrow">🎉 Congratulations</div>
+    <div class="portal"><div class="avatar-emoji">${a.icon}</div></div>
+    <h1 style="font-size:2.4rem;margin-top:14px;">You unlocked <span style="color:${a.color}">${a.name}</span></h1>
+    <p style="max-width:520px;color:var(--text-dim);font-weight:600;margin-top:12px;font-size:1.05rem;">${a.tag} — ${a.mission}</p>
+    <div class="hero-btns" style="margin-top:34px;">
+      <button class="btn btn-primary" onclick="goTo('backstory',{storyIdx:0})">📖 Continue the Story</button>
+    </div>
+    <button class="backbtn" style="margin-top:22px;" onclick="goBack()">← Back</button>
+  </div>`;
+    }
+
+    /* ============================================================
+       ANIMATED BACKSTORY CUTSCENE
+       ============================================================ */
+    const STORY = {
+      builder: [
+        { icon: '🛠️', text: 'Born in a workshop orbiting a gas giant, Builder\'s very first toy was a broken satellite dragged in from orbit.' },
+        { icon: '⚙️', text: 'By age six, Builder had rebuilt it into a working robot friend — and hasn\'t stopped inventing since.' },
+        { icon: '🤖', text: 'Now Builder roams the galaxy turning scrap into wonders, and just got assigned a brand-new apprentice: you.' }
+      ],
+      creator: [
+        { icon: '🎨', text: 'Creator grew up painting murals across an entire moon, one crater at a time, just to see the colors from orbit.' },
+        { icon: '🎼', text: 'When paint wasn\'t enough, Creator learned to turn starlight into music that whole space stations could dance to.' },
+        { icon: '🌈', text: 'Now Creator fills the universe with color and story — and is looking for a new apprentice with big imagination: you.' }
+      ],
+      explorer: [
+        { icon: '🔭', text: 'Explorer has charted twelve moons, tamed a wandering comet, and still keeps a notebook of questions nobody\'s answered.' },
+        { icon: '🪐', text: 'Explorer once flew closer to a black hole than anyone thought was safe — just to see what would happen.' },
+        { icon: '🚀', text: 'Now Explorer is searching for a fearless new co-pilot to chart the next unknown world: you.' }
+      ],
+      leader: [
+        { icon: '👑', text: 'Leader has commanded starship crews since the age of nine, and has never once lost a teammate to doubt.' },
+        { icon: '🚩', text: 'When two rival fleets nearly went to war, Leader brought them together with nothing but words and a steady hand.' },
+        { icon: '🤝', text: 'Now Leader is assembling the next great crew — and just found the newest recruit: you.' }
+      ]
+    };
+    function renderBackstory() {
+      const beats = STORY[S.avatar]; const idx = S.storyIdx || 0; const beat = beats[idx];
+      const isLast = idx === beats.length - 1;
+      const decoMap = {
+        builder: '<span class="story-deco deco-gear" style="left:8%;top:14%;">⚙️</span><span class="story-deco deco-gear" style="right:10%;top:20%;animation-delay:.4s;">🔩</span><span class="story-deco deco-gear" style="left:14%;bottom:16%;animation-delay:.8s;">⚙️</span>',
+        creator: '<span class="story-deco deco-drip" style="left:16%;">🎨</span><span class="story-deco deco-drip" style="left:46%;animation-delay:1s;">🖌️</span><span class="story-deco deco-drip" style="right:18%;animation-delay:2s;">🎨</span>',
+        explorer: '<span class="story-deco deco-twinkle" style="left:10%;top:18%;">✨</span><span class="story-deco deco-twinkle" style="right:14%;top:26%;animation-delay:.6s;">⭐</span><span class="story-deco deco-twinkle" style="left:20%;bottom:20%;animation-delay:1.1s;">🌟</span>',
+        leader: '<span class="story-deco deco-flag" style="left:10%;top:22%;">🚩</span><span class="story-deco deco-flag" style="right:12%;bottom:24%;animation-delay:.5s;">🏳️</span>'
+      };
+      return `<div class="screen story-stage story-bg-${S.avatar}">
+    ${decoMap[S.avatar]}
+    <div class="glass story-card">
+      <div class="story-icon" id="storyIcon">${beat.icon}</div>
+      <div class="story-text" id="storyText"></div>
+      <div class="story-dots">${beats.map((b, i) => `<span class="story-dot ${i === idx ? 'active' : ''}"></span>`).join('')}</div>
+      <div class="hero-btns" style="margin-top:10px;justify-content:center;">
+        ${isLast ? `
+          <button class="btn btn-primary" onclick="goToReplace('dashboard')">🚀 Start Adventure</button>
+          <button class="btn btn-ghost" onclick="goToReplace('share')">📤 Share Avatar</button>
+        `: `
+          <button class="btn btn-ghost" onclick="skipStory()">Skip ▶▶</button>
+          <button class="btn btn-primary" onclick="nextBeat()">Next ▶</button>
+        `}
+      </div>
+    </div>
+    <button class="backbtn" style="margin-top:22px;position:relative;z-index:2;" onclick="goBack()">← Back</button>
+  </div>`;
+    }
+    function typeStoryBeat() {
+      const beats = STORY[S.avatar]; const idx = S.storyIdx || 0; const beat = beats[idx];
+      const el = document.getElementById('storyText'); if (!el) return;
+      el.textContent = '';
+      let i = 0;
+      if (window._typeIv) clearInterval(window._typeIv);
+      window._typeIv = setInterval(() => {
+        el.textContent += beat.text[i]; i++;
+        if (i >= beat.text.length) { clearInterval(window._typeIv); }
+      }, 18);
+    }
+    function nextBeat() {
+      Snd.select();
+      S.storyIdx = (S.storyIdx || 0) + 1;
+      render();
+    }
+    function skipStory() {
+      Snd.click();
+      S.storyIdx = STORY[S.avatar].length - 1;
+      render();
+    }
+
+    /* ============================================================
+       SHARE AVATAR
+       ============================================================ */
+    function renderShare() {
+      const a = AVATARS[S.avatar];
+      return `<div class="screen">
+  ${topBar('Share Your Avatar')}
+  <div style="max-width:640px;margin:0 auto;padding:40px 20px 80px;text-align:center;">
+    <h2 style="margin-bottom:26px;">Show off your ${a.name}!</h2>
+    <div class="share-card-preview" id="shareCardPreview" style="background:${a.grad}">
+      <div style="font-size:5rem;">${a.icon}</div>
+      <div style="font-family:'Baloo 2';font-weight:800;font-size:1.5rem;margin-top:10px;color:#0a0e2e;">${a.name}</div>
+      <div style="font-weight:700;font-size:.85rem;color:#0a0e2ecc;margin-top:6px;">SkillMaster · Level ${S.level}</div>
+    </div>
+    <div class="share-btn-grid">
+      <button class="btn btn-gold" onclick="downloadAvatarCard()">⬇ Download PNG</button>
+      <button class="btn btn-ghost" onclick="copyShareLink()">🔗 Copy Link</button>
+      <button class="btn btn-ghost" onclick="shareTo('whatsapp')">💬 WhatsApp</button>
+      <button class="btn btn-ghost" onclick="shareTo('facebook')">📘 Facebook</button>
+      <button class="btn btn-ghost" onclick="shareTo('x')">🐦 X</button>
+      <button class="btn btn-ghost" onclick="shareTo('linkedin')">💼 LinkedIn</button>
+      <button class="btn btn-ghost" onclick="shareTo('email')">✉️ Email</button>
+    </div>
+    <div style="margin-top:34px;">
+      <button class="btn btn-primary" onclick="goTo('dashboard')">🚀 Start Adventure</button>
+    </div>
+  </div>
+  </div>`;
+    }
+    function shareText() {
+      const a = AVATARS[S.avatar];
+      return `I just unlocked my ${a.name} avatar on SkillMaster! 🚀✨`;
+    }
+    function shareTo(net) {
+      Snd.click();
+      const text = encodeURIComponent(shareText());
+      const url = encodeURIComponent('https://skillmaster.example/avatar/' + S.avatar);
+      let target = '';
+      if (net === 'whatsapp') target = 'https://wa.me/?text=' + text + '%20' + url;
+      else if (net === 'facebook') target = 'https://www.facebook.com/sharer/sharer.php?u=' + url;
+      else if (net === 'x') target = 'https://twitter.com/intent/tweet?text=' + text + '&url=' + url;
+      else if (net === 'linkedin') target = 'https://www.linkedin.com/sharing/share-offsite/?url=' + url;
+      else if (net === 'email') target = 'mailto:?subject=' + encodeURIComponent('My SkillMaster Avatar') + '&body=' + text + '%20' + url;
+      window.open(target, '_blank');
+    }
+    function copyShareLink() {
+      const link = 'https://skillmaster.example/avatar/' + S.avatar;
+      navigator.clipboard?.writeText(link).then(() => toast('🔗 Link copied!', 'var(--aurora-2)')).catch(() => toast('Copy this link: ' + link));
+    }
+    function downloadAvatarCard() {
+      const a = AVATARS[S.avatar];
+      const canvas = document.createElement('canvas'); canvas.width = 560; canvas.height = 720;
+      const ctx = canvas.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 560, 720);
+      const colorMap = { builder: ['#4FA8FF', '#1a5fb4'], creator: ['#C084FC', '#7c3aed'], explorer: ['#34D399', '#059669'], leader: ['#FF9F5A', '#ea580c'] };
+      grad.addColorStop(0, colorMap[S.avatar][0]); grad.addColorStop(1, colorMap[S.avatar][1]);
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, 560, 720);
+      ctx.textAlign = 'center';
+      ctx.font = '140px sans-serif'; ctx.fillText(a.icon, 280, 340);
+      ctx.fillStyle = '#0a0e2e'; ctx.font = '800 46px Georgia';
+      ctx.fillText(a.name, 280, 430);
+      ctx.font = '700 22px Georgia';
+      ctx.fillText('SkillMaster · Level ' + S.level, 280, 470);
+      const link = document.createElement('a');
+      link.download = 'skillmaster-' + S.avatar + '.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      toast('⬇ Avatar card downloaded!', 'var(--gold)');
+    }
+
+    /* ============================================================
+       DASHBOARD (tabs: islands, badges, shop, pets, leaderboard, parent)
+       ============================================================ */
+    function setDashTab(t) { Snd.click(); S.dashTab = t; render(); }
+    function renderDashboard() {
+      const a = AVATARS[S.avatar];
+      return `<div class="screen">
+  ${topBar('Mission Control')}
+  <div class="dash-hero">
+    <div class="glass dash-top">
+      <div class="avatar-badge" style="background:${a.grad}">${a.icon}</div>
+      <div class="xpwrap">
+        <div class="lbl"><span>${a.name} · Level ${S.level}</span><span>${S.xp} / ${xpForLevel(S.level)} XP</span></div>
+        <div class="xpbar"><div class="xpbar-fill" style="width:${Math.round(S.xp / xpForLevel(S.level) * 100)}%"></div></div>
+      </div>
+      <div class="pill">🥇 ${S.badges.length}/${BADGE_DEFS.length} badges</div>
+      <div class="pill">💎 ${S.gems} gems</div>
+    </div>
+    <div class="tabbar">
+      ${dashTabBtn('islands', '🗺️ Islands')}
+      ${dashTabBtn('badges', '🥇 Badges')}
+      ${dashTabBtn('shop', '💎 Gem Shop')}
+      ${dashTabBtn('pets', '🐾 Pets')}
+      ${dashTabBtn('leaderboard', '🏆 Leaderboard')}
+      ${dashTabBtn('parent', '📊 Parent View')}
+    </div>
+    <div id="dashBody">${renderDashBody()}</div>
+  </div>
+  </div>`;
+    }
+    function dashTabBtn(id, label) { return `<button class="tab ${S.dashTab === id ? 'active' : ''}" onclick="setDashTab('${id}')">${label}</button>`; }
+
+    function renderDashBody() {
+      switch (S.dashTab) {
+        case 'islands': return renderIslands();
+        case 'badges': return renderBadges();
+        case 'shop': return renderShop();
+        case 'pets': return renderPets();
+        case 'leaderboard': return renderLeaderboard();
+        case 'parent': return renderParent();
+        default: return '';
+      }
+    }
+    function renderIslands() {
+      const islandGlow = { builder: '#4FA8FF', creator: '#C084FC', explorer: '#34D399', leader: '#FF9F5A' };
+      const order = islandUnlockOrder();
+      return `<div class="island-grid">
+    ${Object.keys(AVATARS).map(k => {
+        const av = AVATARS[k];
+        const gameKey = Object.keys(GAME_META).find(g => GAME_META[g].avatar === k);
+        const g = GAME_META[gameKey];
+        const isHome = k === S.avatar;
+        const unlocked = isIslandUnlocked(k);
+        const idx = order.indexOf(k);
+        const threshold = ISLAND_UNLOCK_THRESHOLDS[idx];
+        return `<div class="glass island ${unlocked ? '' : 'locked'}">
+        <div class="glow" style="background:${islandGlow[k]}"></div>
+        ${isHome ? '<div class="home-tag">HOME ISLE</div>' : ''}
+        <div style="font-size:2.2rem;${unlocked ? '' : 'filter:grayscale(1) brightness(.6);'}">${av.icon}</div>
+        <h3>${av.name}'s Isle</h3>
+        <p>${unlocked ? av.mission : 'Locked — keep earning XP to reach this isle.'}</p>
+        ${unlocked ? `
+          <div class="pill" style="margin-bottom:16px;">${g.icon} ${g.name}</div>
+          <button class="btn btn-primary" style="width:100%;" onclick="openGame('${gameKey}')">▶ Play ${g.name}</button>
+        `: `
+          <div class="pill" style="margin-bottom:16px;">🔒 Needs ${threshold} lifetime XP</div>
+          <button class="btn btn-ghost" style="width:100%;opacity:.6;cursor:not-allowed;" disabled>🔒 Locked (${S.totalXP || 0}/${threshold} XP)</button>
+        `}
+      </div>`;
+      }).join('')}
+  </div>
+  <p style="text-align:center;color:var(--text-dim);font-weight:600;margin-top:26px;font-size:.9rem;">🌌 Earn XP from your home isle's game to unlock the rest, one by one.</p>`;
+    }
+    function renderBadges() {
+      return `<div class="glass" style="padding:26px;">
+  <div class="badge-grid">
+    ${BADGE_DEFS.map(b => {
+        const earned = S.badges.includes(b.id);
+        return `<div class="badge-item ${earned ? 'earned' : ''}">
+        <span class="bicon">${b.icon}</span>
+        <div class="bname">${b.name}</div>
+      </div>`;
+      }).join('')}
+  </div>
+  </div>`;
+    }
+    function buyTheme(id) {
+      const t = THEME_DEFS.find(x => x.id === id);
+      if (S.ownedThemes.includes(id)) { S.theme = id; Snd.select(); toast('🎨 Theme applied: ' + t.name); render(); return; }
+      if (S.gems < t.cost) { Snd.error(); toast('Not enough gems yet — keep playing!', '#ff8a8a'); return; }
+      S.gems -= t.cost; S.ownedThemes.push(id); S.theme = id;
+      Snd.win(); awardBadge('shopper'); toast('🛍️ Unlocked theme: ' + t.name, 'var(--gold)');
+      render();
+    }
+    function renderShop() {
+      return `<div class="glass" style="padding:26px;">
+  <h3 style="margin-bottom:16px;">Cosmetic Themes</h3>
+  <div class="gem-shop-grid">
+    ${THEME_DEFS.map(t => {
+        const owned = S.ownedThemes.includes(t.id);
+        return `<div class="glass shop-item">
+        <div style="width:100%;height:60px;border-radius:14px;background:${t.preview};margin-bottom:10px;"></div>
+        <div style="font-weight:800;">${t.name}</div>
+        <div style="color:var(--text-dim);font-size:.85rem;font-weight:700;">${owned ? (S.theme === t.id ? 'Active' : 'Owned') : '💎 ' + t.cost}</div>
+        <button class="btn ${owned ? 'btn-ghost' : 'btn-gold'}" onclick="buyTheme('${t.id}')">${owned ? (S.theme === t.id ? 'Applied' : 'Apply') : 'Unlock'}</button>
+      </div>`;
+      }).join('')}
+  </div>
+  <p style="color:var(--text-dim);font-size:.85rem;font-weight:600;margin-top:18px;">Earn gems by completing games and leveling up.</p>
+  </div>`;
+    }
+    function adoptPet(id) {
+      if (S.pets.includes(id)) { S.activePet = id; render(); return; }
+      const cost = 15;
+      if (S.gems < cost) { Snd.error(); toast('Need ' + cost + ' gems to adopt a pet', '#ff8a8a'); return; }
+      S.gems -= cost; S.pets.push(id); S.activePet = id;
+      awardBadge('first_pet'); Snd.win(); toast('🐾 New companion adopted!', 'var(--gold)');
+      render();
+    }
+    function feedPet(id) {
+      Snd.click(); addXP(4); toast('😋 ' + PET_DEFS.find(p => p.id === id).name + ' is happy!', 'var(--explorer)'); render();
+    }
+    function renderPets() {
+      return `<div class="glass" style="padding:26px;">
+  <h3 style="margin-bottom:16px;">Companions</h3>
+  <div class="pet-grid">
+  ${PET_DEFS.map(p => {
+        const owned = S.pets.includes(p.id);
+        return `<div class="glass pet-card">
+      <span class="picon">${p.icon}</span>
+      <div style="font-weight:800;">${p.name}</div>
+      <div style="color:var(--text-dim);font-size:.8rem;font-weight:700;margin-bottom:10px;">${owned ? (S.activePet === p.id ? 'Active companion' : 'In your crew') : '💎 15 to adopt'}</div>
+      ${owned ? `<button class="btn btn-ghost" style="width:100%;" onclick="feedPet('${p.id}')">🍎 Feed (+4 XP)</button>`
+            : `<button class="btn btn-gold" style="width:100%;" onclick="adoptPet('${p.id}')">Adopt</button>`}
+    </div>`;
+      }).join('')}
+  </div>
+  </div>`;
+    }
+    function renderLeaderboard() {
+      const names = ['Zoe R.', 'Mateo P.', 'Aria K.', 'Sam T.', 'Priya N.', 'Leo B.', 'Nina W.', 'Omar F.'];
+      const rows = names.map(n => ({ n, xp: Math.floor(Math.random() * 900) + 200 })).sort((a, b) => b.xp - a.xp);
+      const meXP = S.totalXP || 0;
+      const all = [...rows, { n: 'You', xp: meXP, me: true }].sort((a, b) => b.xp - a.xp);
+      return `<div class="glass" style="padding:26px;">
+  <div class="tabbar" style="margin-bottom:20px;">
+    <div class="tab active">This Week</div><div class="tab">Friends</div><div class="tab">School</div><div class="tab">Global</div>
+  </div>
+  ${all.map((r, i) => `<div class="lb-row ${r.me ? 'me' : ''}">
+    <div class="lb-rank">${i + 1}</div>
+    <div style="font-size:1.4rem;">${r.me ? AVATARS[S.avatar].icon : '🧑‍🚀'}</div>
+    <div style="flex:1;font-weight:800;">${r.n}</div>
+    <div class="pill">⚡ ${r.xp} XP</div>
+  </div>`).join('')}
+  </div>`;
+    }
+    function exportReport() {
+      const rows = [['Trait', 'Mentions']];
+      Object.keys(S.traitTotals).forEach(t => rows.push([t, S.traitTotals[t]]));
+      rows.push(['Avatar', S.avatar]); rows.push(['Level', S.level]); rows.push(['XP', S.xp]); rows.push(['Gems', S.gems]);
+      const csv = rows.map(r => r.join(',')).join('\\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const link = document.createElement('a'); link.href = URL.createObjectURL(blob);
+      link.download = 'skillmaster-progress-report.csv'; link.click();
+      toast('📄 Report exported', 'var(--aurora-2)');
+    }
+    function renderParent() {
+      const traits = Object.keys(S.traitTotals);
+      const max = Math.max(1, ...Object.values(S.traitTotals));
+      const strong = traits.slice().sort((a, b) => S.traitTotals[b] - S.traitTotals[a])[0];
+      const weak = traits.slice().sort((a, b) => S.traitTotals[a] - S.traitTotals[b])[0];
+      return `<div class="parent-grid">
+    <div class="glass" style="padding:26px;">
+      <h3 style="margin-bottom:18px;">Learning Trait Report</h3>
+      ${traits.length ? traits.map(t => `<div class="trait-bar-row">
+        <div class="tname">${t}</div>
+        <div class="trait-bar-track"><div class="trait-bar-fill" style="width:${Math.round(S.traitTotals[t] / max * 100)}%"></div></div>
+        <div style="width:24px;text-align:right;font-weight:700;color:var(--text-dim);">${S.traitTotals[t]}</div>
+      </div>`).join('') : '<p style="color:var(--text-dim);">Take the quiz to generate a trait report.</p>'}
+      <button class="btn btn-ghost" style="margin-top:10px;" onclick="exportReport()">📄 Export CSV Report</button>
+    </div>
+    <div class="glass" style="padding:26px;">
+      <h3 style="margin-bottom:14px;">AI Insights</h3>
+      <p style="color:var(--text-dim);font-weight:600;font-size:.92rem;margin-bottom:14px;">
+        ${strong ? `Strongest trait so far: <b style="color:var(--gold)">${strong}</b>.` : ''}
+        ${weak ? ` An area to nurture next: <b style="color:var(--aurora-2)">${weak}</b>.` : ''}
+        ${!strong ? 'Complete a quiz and a few games to see personalized insights here.' : ''}
+      </p>
+      <div class="pill" style="margin-bottom:8px;">⚡ Total XP: ${S.totalXP || 0}</div><br>
+      <div class="pill" style="margin-bottom:8px;">🥇 Badges: ${S.badges.length}</div><br>
+      <div class="pill">🎮 Games played: ${Object.values(S.gamesPlayed).reduce((a, b) => a + b, 0)}</div>
+    </div>
+  </div>`;
+    }
+
+    /* ============================================================
+       GAMES
+       ============================================================ */
+    let gameState = {};
+    function openGame(key) { Snd.select(); goTo('game', { currentGame: key }); }
+    function backToIslands() { S.dashTab = 'islands'; goBack(); }
+
+    function renderGame() {
+      const key = S.currentGame; const meta = GAME_META[key];
+      let body = '';
+      if (key === 'circuit') body = renderCircuitGame();
+      else if (key === 'paint') body = renderPaintGame();
+      else if (key === 'blackhole') body = renderNavigatorGame();
+      else if (key === 'debate') body = renderDebateGame();
+      return `<div class="screen">
+  ${topBar(meta.icon + ' ' + meta.name)}
+  <div class="game-wrap">
+    <h2 style="margin-bottom:8px;">${meta.icon} ${meta.name}</h2>
+    <p style="color:var(--text-dim);font-weight:600;margin-bottom:6px;">${meta.desc}</p>
+    ${body}
+  </div>
+  </div>`;
+    }
+    function recordGamePlay(key) { S.gamesPlayed[key] = (S.gamesPlayed[key] || 0) + 1; }
+
+    /* --- Circuit Builder: Simon-style sequence memory --- */
+    function renderCircuitGame() {
+      if (!gameState.circuit) gameState.circuit = { seq: [], user: [], round: 0, showing: false, status: 'Press Start to power the grid!' };
+      const g = gameState.circuit;
+      const colors = ['#4FA8FF', '#34D399', '#FFC94A', '#FF6EC7'];
+      return `
+  <div class="glass" style="padding:24px;position:relative;overflow:hidden;">
+    <span class="floaty-deco" style="left:6%;top:10%;animation-duration:5s;">🔩</span>
+    <span class="floaty-deco" style="right:8%;top:16%;animation-duration:6s;animation-delay:.6s;">⚙️</span>
+    <span class="floaty-deco" style="left:14%;bottom:8%;animation-duration:4.5s;animation-delay:1.1s;">🛰️</span>
+    <span class="floaty-deco" style="right:16%;bottom:12%;animation-duration:5.5s;animation-delay:.3s;">🧲</span>
+    <div style="font-weight:800;margin-bottom:14px;position:relative;z-index:1;">${g.status}</div>
+    <div class="simon-grid">
+      ${[0, 1, 2, 3].map(i => `<div class="simon-cell" id="simoncell${i}" style="background:${colors[i]}66;color:${colors[i]}" onclick="circuitClick(${i})"></div>`).join('')}
+    </div>
+    <div style="margin-top:10px;color:var(--text-dim);font-weight:700;">Round ${g.round} / 5</div>
+    <button class="btn btn-primary" style="margin-top:16px;" onclick="circuitStart()">${g.round > 0 ? '🔁 Restart' : '⚡ Start'}</button>
+  </div>`;
+    }
+    function circuitStart() {
+      gameState.circuit = { seq: [Math.floor(Math.random() * 4)], user: [], round: 1, showing: true, status: 'Watch the sequence...' };
+      render(); playCircuitSeq();
+    }
+    function playCircuitSeq() {
+      const g = gameState.circuit; let i = 0;
+      const iv = setInterval(() => {
+        if (i > 0) { document.getElementById('simoncell' + g.seq[i - 1])?.classList.remove('lit'); }
+        if (i < g.seq.length) {
+          const cell = document.getElementById('simoncell' + g.seq[i]);
+          cell?.classList.add('lit'); Snd.click();
+          i++;
+        } else {
+          clearInterval(iv);
+          g.showing = false; g.status = 'Your turn — repeat the pattern!';
+          const st = document.querySelector('.game-wrap .glass div'); if (st) st.textContent = g.status;
+        }
+      }, 550);
+    }
+    function circuitClick(i) {
+      const g = gameState.circuit;
+      if (!g || g.showing || g.round === 0) return;
+      Snd.select();
+      g.user.push(i);
+      const idx = g.user.length - 1;
+      if (g.user[idx] !== g.seq[idx]) {
+        Snd.error(); toast('💥 Circuit fizzled — try again!', '#ff8a8a');
+        gameState.circuit = { seq: [], user: [], round: 0, showing: false, status: 'Press Start to power the grid!' };
+        render(); return;
+      }
+      if (g.user.length === g.seq.length) {
+        if (g.round >= 5) {
+          Snd.win(); confettiBurst(40); addXP(30); addGems(10); awardBadge('circuit_champ'); recordGamePlay('circuit');
+          toast('⚡ Circuit fully powered! +30 XP, +10 gems', 'var(--gold)');
+          gameState.circuit = { seq: [], user: [], round: 0, showing: false, status: 'Press Start to power the grid!' };
+          render();
+        } else {
+          addXP(5);
+          g.round++; g.seq.push(Math.floor(Math.random() * 4)); g.user = []; g.showing = true; g.status = 'Round ' + g.round + ' — watch closely!';
+          render(); setTimeout(playCircuitSeq, 400);
+        }
+      }
+    }
+
+    /* --- Painting Studio --- */
+    function renderPaintGame() {
+      return `<div class="glass" style="padding:24px;">
+    <canvas id="paintCanvas" width="480" height="320"></canvas>
+    <div style="margin-top:14px;">
+      ${['#0a0e2e', '#ef4444', '#f59e0b', '#22c55e', '#3b82f6', '#a855f7', '#ec4899', '#ffffff'].map(c => `<span class="swatch" style="background:${c};cursor:pointer;" onclick="setPaintColor('${c}')"></span>`).join('')}
+    </div>
+    <div style="margin-top:10px;">
+      <label style="color:var(--text-dim);font-weight:700;font-size:.85rem;">Brush size <input type="range" min="2" max="30" value="8" oninput="setBrushSize(this.value)"></label>
+    </div>
+    <div class="hero-btns" style="margin-top:16px;justify-content:center;">
+      <button class="btn btn-ghost" onclick="clearPaint()">🧹 Clear</button>
+      <button class="btn btn-gold" onclick="savePaint()">💾 Save Artwork</button>
+    </div>
+  </div>`;
+    }
+    let paintCtx = null, paintColor = '#0a0e2e', paintSize = 8, painting = false;
+    function initPaint() {
+      const c = document.getElementById('paintCanvas'); if (!c) return;
+      paintCtx = c.getContext('2d'); paintCtx.fillStyle = '#fff'; paintCtx.fillRect(0, 0, c.width, c.height);
+      paintCtx.lineJoin = 'round'; paintCtx.lineCap = 'round';
+      function pos(e) {
+        const r = c.getBoundingClientRect();
+        const cx = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+        const cy = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+        return { x: cx * (c.width / r.width), y: cy * (c.height / r.height) };
+      }
+      let last = null;
+      function start(e) { painting = true; last = pos(e); e.preventDefault(); }
+      function move(e) {
+        if (!painting) return;
+        const p = pos(e);
+        paintCtx.strokeStyle = paintColor; paintCtx.lineWidth = paintSize;
+        paintCtx.beginPath(); paintCtx.moveTo(last.x, last.y); paintCtx.lineTo(p.x, p.y); paintCtx.stroke();
+        last = p; e.preventDefault();
+        spawnStarTrail(e);
+      }
+      function end() { painting = false; }
+      c.onmousedown = start; c.onmousemove = move; c.onmouseup = end; c.onmouseleave = end;
+      c.ontouchstart = start; c.ontouchmove = move; c.ontouchend = end;
+    }
+    function setPaintColor(c) { paintColor = c; }
+    function setBrushSize(v) { paintSize = parseInt(v); }
+    let lastTrailT = 0;
+    function spawnStarTrail(e) {
+      const now = Date.now(); if (now - lastTrailT < 70) return; lastTrailT = now;
+      const cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY;
+      const el = document.createElement('div');
+      el.textContent = ['✨', '⭐', '🌟'][Math.floor(Math.random() * 3)];
+      el.style.cssText = 'position:fixed;left:' + cx + 'px;top:' + cy + 'px;pointer-events:none;z-index:90;font-size:' + (10 + Math.random() * 8) + 'px;';
+      document.body.appendChild(el);
+      el.animate([{ transform: 'translateY(0) scale(1)', opacity: 1 }, { transform: 'translateY(-30px) scale(.4)', opacity: 0 }], { duration: 650, easing: 'ease-out' });
+      setTimeout(() => el.remove(), 650);
+    }
+    function clearPaint() { const c = document.getElementById('paintCanvas'); paintCtx.fillStyle = '#fff'; paintCtx.fillRect(0, 0, c.width, c.height); }
+    function savePaint() {
+      const c = document.getElementById('paintCanvas');
+      const link = document.createElement('a'); link.download = 'my-skillmaster-artwork.png'; link.href = c.toDataURL('image/png'); link.click();
+      addXP(15); addGems(5); awardBadge('art_star'); recordGamePlay('paint'); Snd.win(); confettiBurst(30);
+      toast('🖌️ Artwork saved! +15 XP, +5 gems', 'var(--gold)');
+    }
+
+    /* --- Black Hole Navigator: dodge the pull, collect stars --- */
+    function renderNavigatorGame() {
+      return `<div class="glass" style="padding:24px;">
+    <div class="hud-row">
+      <div class="pill">⭐ Stars: <span id="navScore">0</span></div>
+      <div class="pill">⏱️ Time: <span id="navTime">30</span>s</div>
+    </div>
+    <canvas id="navigatorCanvas" width="500" height="320"></canvas>
+    <p style="color:var(--text-dim);font-weight:600;font-size:.85rem;margin-top:10px;">Move your mouse (or finger) to fly. Stay clear of the black hole's pull!</p>
+    <button class="btn btn-primary" style="margin-top:14px;" onclick="startNavigatorGame()" id="navStartBtn">🚀 Launch</button>
+  </div>`;
+    }
+    let navGame = null;
+    function initNavigatorGame() {
+      const c = document.getElementById('navigatorCanvas'); if (!c) return;
+      navGame = {
+        ctx: c.getContext('2d'), c, mouse: { x: c.width * 0.8, y: c.height * 0.5 }, ship: { x: c.width * 0.8, y: c.height * 0.5 },
+        stars: [], running: false, score: 0, timeLeft: 30, bh: { x: c.width * 0.22, y: c.height * 0.5, r: 24 }
+      };
+      spawnNavStars();
+      c.onmousemove = (e) => { const r = c.getBoundingClientRect(); navGame.mouse.x = (e.clientX - r.left) * (c.width / r.width); navGame.mouse.y = (e.clientY - r.top) * (c.height / r.height); };
+      c.ontouchmove = (e) => { const r = c.getBoundingClientRect(); const t = e.touches[0]; navGame.mouse.x = (t.clientX - r.left) * (c.width / r.width); navGame.mouse.y = (t.clientY - r.top) * (c.height / r.height); e.preventDefault(); };
+      drawNavFrame();
+    }
+    function spawnNavStars() {
+      navGame.stars = Array.from({ length: 6 }, () => ({ x: Math.random() * navGame.c.width * 0.6 + navGame.c.width * 0.35, y: Math.random() * navGame.c.height, taken: false }));
+    }
+    function startNavigatorGame() {
+      if (!navGame) return;
+      Snd.select();
+      navGame.running = true; navGame.score = 0; navGame.timeLeft = 30;
+      document.getElementById('navStartBtn').textContent = '🔥 Flying...';
+      spawnNavStars();
+      window._navInterval = setInterval(() => {
+        if (!navGame || !navGame.running) return;
+        navGame.timeLeft--;
+        const tEl = document.getElementById('navTime'); if (tEl) tEl.textContent = navGame.timeLeft;
+        if (navGame.timeLeft <= 0) { endNavigatorGame(true); }
+      }, 1000);
+    }
+    function endNavigatorGame(completed) {
+      if (!navGame) return;
+      navGame.running = false;
+      clearInterval(window._navInterval);
+      const btn = document.getElementById('navStartBtn'); if (btn) btn.textContent = '🚀 Fly Again';
+      if (completed) {
+        const xpGain = 10 + navGame.score * 4;
+        addXP(xpGain); addGems(Math.min(15, navGame.score * 2));
+        if (navGame.score >= 6) awardBadge('void_voyager');
+        recordGamePlay('blackhole'); Snd.win(); confettiBurst(40);
+        toast('🕳️ Mission complete! ' + navGame.score + ' stars — +' + xpGain + ' XP', 'var(--gold)');
+      } else {
+        Snd.error(); toast('🕳️ Pulled into the black hole! Try again.', '#ff8a8a');
+      }
+    }
+    function drawNavFrame() {
+      if (!navGame) { return; }
+      const { ctx, c, bh } = navGame;
+      ctx.fillStyle = 'rgba(4,6,28,0.4)'; ctx.fillRect(0, 0, c.width, c.height);
+      // black hole
+      const grad = ctx.createRadialGradient(bh.x, bh.y, 4, bh.x, bh.y, bh.r * 2.6);
+      grad.addColorStop(0, '#000'); grad.addColorStop(.5, 'rgba(108,92,231,.35)'); grad.addColorStop(1, 'rgba(108,92,231,0)');
+      ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(bh.x, bh.y, bh.r * 2.6, 0, 7); ctx.fill();
+      ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(bh.x, bh.y, bh.r, 0, 7); ctx.fill();
+
+      if (navGame.running) {
+        // ship eases toward mouse, but black hole also pulls it
+        const s = navGame.ship;
+        s.x += (navGame.mouse.x - s.x) * 0.12;
+        s.y += (navGame.mouse.y - s.y) * 0.12;
+        const dx = bh.x - s.x, dy = bh.y - s.y, dist = Math.max(20, Math.sqrt(dx * dx + dy * dy));
+        const pull = 520 / (dist * dist);
+        s.x += pull * dx / dist; s.y += pull * dy / dist;
+        if (dist < bh.r + 10) { endNavigatorGame(false); s.x = c.width * 0.8; s.y = c.height * 0.5; }
+        // stars
+        navGame.stars.forEach(st => {
+          if (st.taken) return;
+          ctx.font = '22px serif'; ctx.fillText('⭐', st.x - 11, st.y + 8);
+          const d = Math.hypot(st.x - s.x, st.y - s.y);
+          if (d < 22) { st.taken = true; navGame.score++; Snd.xp(); const el = document.getElementById('navScore'); if (el) el.textContent = navGame.score; }
+        });
+        if (navGame.stars.every(st => st.taken)) spawnNavStars();
+        // ship draw
+        ctx.save(); ctx.translate(s.x, s.y);
+        const ang = Math.atan2(navGame.mouse.y - s.y, navGame.mouse.x - s.x); ctx.rotate(ang);
+        ctx.fillStyle = '#00D2FF';
+        ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(-10, 8); ctx.lineTo(-10, -8); ctx.closePath(); ctx.fill();
+        ctx.restore();
+      } else {
+        ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.font = '14px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Press Launch to begin', c.width / 2, c.height / 2 + 60); ctx.textAlign = 'left';
+      }
+      window._navRAF = requestAnimationFrame(drawNavFrame);
+    }
+
+    /* --- Fleet Command Arena --- */
+    const DEBATE_ROUNDS = [
+      {
+        scenario: 'A crewmate feels left out during a group mission. You say:',
+        opts: [{ t: '"Let\'s find a part of this you\'d enjoy leading."', best: true }, { t: '"Just try to keep up with us."', best: false }, { t: '"It\'s fine, we\'ll finish without you."', best: false }]
+      },
+      {
+        scenario: 'Your crew disagrees on which route to take. You:',
+        opts: [{ t: '"Let\'s vote after everyone shares one reason for their pick."', best: true }, { t: '"I\'ll just decide since I thought of it first."', best: false }, { t: '"Let\'s argue until someone gives up."', best: false }]
+      },
+      {
+        scenario: 'A briefing is going badly in front of the fleet. You:',
+        opts: [{ t: '"Take a breath, smile, and keep going with what you know."', best: true }, { t: '"Freeze and hope someone else jumps in."', best: false }, { t: '"Blame the slides in front of everyone."', best: false }]
+      },
+      {
+        scenario: 'Someone on your crew makes a mistake. You:',
+        opts: [{ t: '"It happens — let\'s fix it together."', best: true }, { t: '"Point it out loudly so everyone knows it wasn\'t you."', best: false }, { t: '"Ignore it and hope no one notices."', best: false }]
+      },
+      {
+        scenario: 'Your fleet just won a challenge. You:',
+        opts: [{ t: '"Great job everyone — that was a real team effort!"', best: true }, { t: '"I basically carried the whole crew."', best: false }, { t: '"Say nothing and walk off."', best: false }]
+      }
+    ];
+    function renderDebateGame() {
+      if (gameState.debate === undefined) gameState.debate = { round: 0, score: 0 };
+      const g = gameState.debate;
+      if (g.round >= DEBATE_ROUNDS.length) {
+        return `<div class="glass" style="padding:30px;">
+      <h3>Arena complete! 🏅</h3>
+      <p style="color:var(--text-dim);font-weight:600;">You chose the strongest response ${g.score} / ${DEBATE_ROUNDS.length} times.</p>
+      <button class="btn btn-primary" style="margin-top:16px;" onclick="gameState.debate={round:0,score:0};render();">🔁 Play Again</button>
+    </div>`;
+      }
+      const r = DEBATE_ROUNDS[g.round];
+      return `<div class="glass" style="padding:24px;text-align:left;">
+    <div style="color:var(--text-dim);font-weight:700;font-size:.85rem;margin-bottom:10px;">SCENARIO ${g.round + 1} / ${DEBATE_ROUNDS.length}</div>
+    <h3 style="margin-bottom:18px;">${r.scenario}</h3>
+    ${r.opts.map((o, i) => `<button class="debate-opt" onclick="debateChoose(${i})">${o.t}</button>`).join('')}
+  </div>`;
+    }
+    function debateChoose(i) {
+      const g = gameState.debate; const r = DEBATE_ROUNDS[g.round];
+      if (r.opts[i].best) { g.score++; addXP(8); Snd.select(); toast('✅ Strong leadership choice! +8 XP', 'var(--leader)'); }
+      else { Snd.click(); toast('🤔 There was a stronger option — keep going.'); }
+      g.round++;
+      if (g.round >= DEBATE_ROUNDS.length) {
+        addGems(10);
+        if (g.score >= 4) awardBadge('debate_hero');
+        recordGamePlay('debate'); Snd.win(); confettiBurst(30);
+      }
+      render();
+    }
+
+    /* ============================================================
+       COSMIC PLAYGROUND — effects act on the REAL homepage content
+       ============================================================ */
+    function renderPlaygroundSection() {
+      return `<section id="playground">
+    <div class="section-head">
+      <div class="eyebrow">🧪 The whole page reacts</div>
+      <h2>Cosmic Playground</h2>
+      <p>Scroll back up and try the Antigravity, Black Hole, Freeze Time and Restore buttons under the Start Quiz button — they warp this actual homepage, not a demo box.</p>
+    </div>
+    <div class="glass" style="padding:26px;text-align:center;">
+      <h3 style="margin-bottom:6px;">✨ Fact Stars</h3>
+      <p style="color:var(--text-dim);font-weight:600;font-size:.88rem;margin-bottom:6px;">Tap a star for a real space fact.</p>
+      <div class="fact-stars-row">
+        ${SPACE_FACTS.map((f, i) => `<button class="fact-star-btn" onclick="randomFact(${i})">${f.icon}</button>`).join('')}
+      </div>
+    </div>
+  </section>`;
+    }
+    function toggleTimeFreeze() {
+      const btn = document.getElementById('freezeBtn');
+      if (!window._timeFrozen) {
+        window._timeFrozen = true;
+        document.body.classList.add('time-frozen');
+        if (btn) btn.textContent = '▶ Resume Time';
+        window._tfTriggers = (window._tfTriggers || 0) + 1;
+        awardBadge('cosmic_explorer');
+        if (window._tfTriggers >= 3) awardBadge('time_bender');
+        Snd.click(); toast('❄️ Time is frozen — every animation just stopped!', 'var(--aurora-2)');
+      } else {
+        window._timeFrozen = false;
+        document.body.classList.remove('time-frozen');
+        if (btn) btn.textContent = '❄️ Freeze Time';
+        Snd.select(); toast('⏰ Time resumes!', 'var(--gold)');
+      }
+    }
+
+    /* ---- Effects that act directly on the real page content ---- */
+    function getPhysicsTargets() { return Array.from(document.querySelectorAll('.physics-target')); }
+    function clearFxAnimations() {
+      (window._fxAnims || []).forEach(a => { try { a.cancel(); } catch (e) { } });
+      window._fxAnims = [];
+    }
+
+    function triggerAntigravityDrop() {
+      Snd.select();
+      window._agTriggers = (window._agTriggers || 0) + 1;
+      awardBadge('cosmic_explorer');
+      if (window._agTriggers >= 3) awardBadge('antigrav_pilot');
+      clearFxAnimations();
+      document.body.classList.add('fx-mode');
+      const targets = getPhysicsTargets();
+      const rects = targets.map(el => el.getBoundingClientRect()); // batch all reads first — avoids layout thrashing
+      window._fxAnims = targets.map((el, i) => {
+        const rect = rects[i];
+        const fall = (window.innerHeight - rect.top) + 320 + Math.random() * 260;
+        const rot = (Math.random() * 90 - 45);
+        const drift = (Math.random() * 110 - 55);
+        const dur = 2000 + Math.random() * 500;
+        el.style.willChange = 'transform, opacity';
+        el.style.transformOrigin = '50% 50%';
+        // anticipation lift -> accelerating fall -> overshoot past rest -> small bounce -> settle
+        return el.animate([
+          { transform: 'translate3d(0,0,0) rotate(0deg) scale(1)', opacity: 1, offset: 0 },
+          { transform: `translate3d(${drift * 0.12}px, ${-16 - Math.random() * 16}px, 0) rotate(${rot * 0.1}deg) scale(1.04)`, opacity: 1, offset: 0.16 },
+          { transform: `translate3d(${drift * 0.55}px, ${fall * 0.78}px, 0) rotate(${rot * 0.6}deg) scale(.98)`, opacity: .55, offset: 0.6 },
+          { transform: `translate3d(${drift * 1.04}px, ${fall * 1.07}px, 0) rotate(${rot * 1.08}deg) scale(.93)`, opacity: .2, offset: 0.8 },
+          { transform: `translate3d(${drift * 0.97}px, ${fall * 0.97}px, 0) rotate(${rot * 0.93}deg) scale(.95)`, opacity: .14, offset: 0.91 },
+          { transform: `translate3d(${drift}px, ${fall}px, 0) rotate(${rot}deg) scale(.95)`, opacity: .12, offset: 1 }
+        ], { duration: dur, delay: i * 35, easing: 'cubic-bezier(.36,.07,.19,.97)', fill: 'forwards' });
+      });
+      toast('💥 Gravity engaged — everything is crashing down!', 'var(--gold)');
+    }
+
+    function triggerBlackHoleSuck() {
+      Snd.click();
+      window._bhTriggers = (window._bhTriggers || 0) + 1;
+      awardBadge('cosmic_explorer');
+      if (window._bhTriggers >= 3) awardBadge('singularity');
+      clearFxAnimations();
+      document.body.classList.add('fx-mode');
+      const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+      const targets = getPhysicsTargets();
+      const rects = targets.map(el => el.getBoundingClientRect()); // batch all reads first — avoids layout thrashing
+      window._fxAnims = targets.map((el, i) => {
+        const rect = rects[i];
+        const startX = rect.left + rect.width / 2, startY = rect.top + rect.height / 2;
+        const dx = cx - startX, dy = cy - startY;
+        // perpendicular vector so the path curves into a spiral instead of a straight line
+        let perpX = -dy, perpY = dx;
+        const norm = Math.sqrt(perpX * perpX + perpY * perpY) || 1;
+        perpX = perpX / norm; perpY = perpY / norm;
+        const swirl = 70 + Math.random() * 70;
+        const dur = 1000 + Math.random() * 300;
+        el.style.willChange = 'transform, opacity';
+        el.style.transformOrigin = '50% 50%';
+        return el.animate([
+          { transform: 'translate3d(0,0,0) scale(1) rotate(0deg)', opacity: 1, offset: 0 },
+          { transform: `translate3d(${dx * 0.22 + perpX * swirl}px, ${dy * 0.22 + perpY * swirl}px, 0) scale(.8) rotate(160deg)`, opacity: .9, offset: 0.32 },
+          { transform: `translate3d(${dx * 0.55 + perpX * swirl * 0.4}px, ${dy * 0.55 + perpY * swirl * 0.4}px, 0) scale(.42) rotate(420deg)`, opacity: .55, offset: 0.66 },
+          { transform: `translate3d(${dx * 0.85 + perpX * swirl * 0.1}px, ${dy * 0.85 + perpY * swirl * 0.1}px, 0) scale(.15) rotate(620deg)`, opacity: .2, offset: 0.88 },
+          { transform: `translate3d(${dx}px, ${dy}px, 0) scale(0.02) rotate(${760 + Math.random() * 300}deg)`, opacity: 0, offset: 1 }
+        ], { duration: dur, delay: i * 16, easing: 'cubic-bezier(.65,0,.85,.35)', fill: 'forwards' });
+      });
+      toast('🕳️ The whole page is spiraling into the void!', 'var(--aurora-1)');
+    }
+
+    function restorePage() {
+      Snd.click();
+      const targets = getPhysicsTargets();
+      // capture each element's current on-screen transform/opacity BEFORE cancelling
+      // the running Web Animation, so the restore can transition smoothly from
+      // wherever it actually is instead of snapping back instantly.
+      const captured = targets.map(el => {
+        const cs = getComputedStyle(el);
+        return { transform: cs.transform === 'none' ? '' : cs.transform, opacity: cs.opacity };
+      });
+      clearFxAnimations();
+      const maxStagger = targets.length * 0.015;
+      targets.forEach((el, i) => {
+        el.style.transition = 'none';
+        el.style.transform = captured[i].transform;
+        el.style.opacity = captured[i].opacity;
+        void el.offsetWidth; // force reflow so the captured start point is registered
+        el.style.transition = 'transform .9s cubic-bezier(.2,.8,.3,1) ' + (i * 0.015) + 's, opacity .7s ease ' + (i * 0.015) + 's';
+        el.style.transform = '';
+        el.style.opacity = '';
+      });
+      toast('🔄 Page restored!', 'var(--aurora-2)');
+      setTimeout(() => {
+        document.body.classList.remove('fx-mode');
+        targets.forEach(el => { el.style.willChange = ''; el.style.transition = ''; });
+      }, (maxStagger + 1) * 1000);
+    }
+
+    /* ============================================================
+       ADMIN PANEL
+       ============================================================ */
+    function adminLogin() {
+      const pw = document.getElementById('adminPw').value;
+      if (pw === 'admin123') { S.adminAuthed = true; Snd.win(); render(); }
+      else { Snd.error(); toast('Incorrect password. Hint: admin123', '#ff8a8a'); }
+    }
+    function adminExport() {
+      const rows = [['Metric', 'Value'],
+      ['Total Questions', QUESTIONS.length],
+      ['Total Games', Object.keys(GAME_META).length],
+      ['Total Badges', BADGE_DEFS.length],
+      ['Current Session XP', S.xp], ['Current Level', S.level], ['Current Gems', S.gems]];
+      const csv = rows.map(r => r.join(',')).join('\\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = 'skillmaster-analytics.csv'; link.click();
+      toast('📄 Analytics exported', 'var(--aurora-2)');
+    }
+    function renderAdmin() {
+      if (!S.adminAuthed) {
+        return `<div class="screen">
+    ${topBar('Admin Login')}
+    <div style="max-width:380px;margin:100px auto;padding:20px;">
+      <div class="glass" style="padding:30px;text-align:center;">
+        <div style="font-size:2rem;">🔐</div>
+        <h3 style="margin:12px 0 18px;">Admin Access</h3>
+        <input id="adminPw" type="password" class="admtxt" placeholder="Password (hint: admin123)" style="margin-bottom:14px;">
+        <button class="btn btn-primary" style="width:100%;" onclick="adminLogin()">Log In</button>
+      </div>
+    </div>
+    </div>`;
+      }
+      return `<div class="screen">
+  ${topBar('Admin Panel')}
+  <div style="max-width:1000px;margin:0 auto;padding:30px 20px 80px;">
+    <div class="feat-grid" style="margin-bottom:30px;">
+      <div class="glass stat-card"><div class="num">${QUESTIONS.length}</div><div>Question Bank</div></div>
+      <div class="glass stat-card"><div class="num">${Object.keys(GAME_META).length}</div><div>Live Games</div></div>
+      <div class="glass stat-card"><div class="num">${BADGE_DEFS.length}</div><div>Badges Configured</div></div>
+      <div class="glass stat-card"><div class="num">${Object.keys(AVATARS).length}</div><div>Avatars</div></div>
+    </div>
+    <div class="glass" style="padding:24px;margin-bottom:24px;">
+      <h3 style="margin-bottom:14px;">Manage Games</h3>
+      <table class="admin-table">
+        <tr><th>Game</th><th>Avatar</th><th>Description</th></tr>
+        ${Object.keys(GAME_META).map(k => { const g = GAME_META[k]; return `<tr><td>${g.icon} ${g.name}</td><td>${AVATARS[g.avatar].name}</td><td>${g.desc}</td></tr>`; }).join('')}
+      </table>
+    </div>
+    <div class="glass" style="padding:24px;margin-bottom:24px;">
+      <h3 style="margin-bottom:14px;">Question Bank Sample</h3>
+      <table class="admin-table">
+        <tr><th>#</th><th>Question</th></tr>
+        ${QUESTIONS.slice(0, 8).map((q, i) => `<tr><td>${i + 1}</td><td>${q.q}</td></tr>`).join('')}
+      </table>
+      <p style="color:var(--text-dim);font-size:.85rem;margin-top:10px;">Showing 8 of ${QUESTIONS.length} questions.</p>
+    </div>
+    <button class="btn btn-gold" onclick="adminExport()">📊 Export Analytics CSV</button>
+  </div>
+  </div>`;
+    }
+
+    /* ============================================================
+       POST-RENDER HOOKS
+       ============================================================ */
+    function afterRender() {
+      if (S.screen === 'game' && S.currentGame === 'paint') { setTimeout(initPaint, 30); }
+      if (S.screen === 'game' && S.currentGame === 'blackhole') { setTimeout(initNavigatorGame, 30); }
+      if (S.screen === 'quiz') { setTimeout(attachTilt, 20); }
+      if (S.screen === 'backstory') { setTimeout(() => typeStoryBeat(), 30); }
+    }
+    function attachTilt() {
+      document.querySelectorAll('.opt').forEach(el => {
+        el.onmousemove = (e) => {
+          const r = el.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+          el.style.transform = 'perspective(700px) rotateX(' + (-y * 14) + 'deg) rotateY(' + (x * 14) + 'deg) translateY(-4px)';
+        };
+        el.onmouseleave = () => { el.style.transform = ''; };
+      });
+    }
+    function triggerWarp(cb) {
+      const ov = document.createElement('div'); ov.className = 'warp-overlay'; document.body.appendChild(ov);
+      requestAnimationFrame(() => ov.classList.add('show'));
+      setTimeout(() => {
+        cb();
+        setTimeout(() => { ov.classList.remove('show'); setTimeout(() => ov.remove(), 250); }, 40);
+      }, 230);
+    }
+
+    /* ---------- boot ---------- */
+    render();
+  </script>
+</body>
+
+</html>
